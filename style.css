@@ -89,13 +89,14 @@ code {
 }
 
 .container {
-  width: min(1760px, 94%);
-  padding-inline: clamp(8px, 1vw, 20px);
+  width: 96%;
+  max-width: 1840px;
+  padding-inline: clamp(10px, 0.8vw, 18px);
   margin-inline: auto;
 }
 
 .section {
-  padding: clamp(68px, 5.5vw, 104px) 0;
+  padding: clamp(72px, 5.5vw, 108px) 0;
 }
 
 .section-alt {
@@ -105,26 +106,26 @@ code {
 }
 
 .section-header {
-  max-width: 880px;
-  margin-bottom: 44px;
+  max-width: 980px;
+  margin-bottom: 46px;
 }
 
 .section-kicker {
   display: inline-block;
   font-family: "JetBrains Mono", monospace;
-  font-size: clamp(0.8rem, 0.78rem + 0.1vw, 0.88rem);
+  font-size: clamp(0.85rem, 0.82rem + 0.12vw, 0.96rem);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .section-title {
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: clamp(1.85rem, 1.55rem + 1vw, 2.5rem);
+  font-size: clamp(2rem, 1.85rem + 1.05vw, 2.75rem);
   font-weight: 800;
-  line-height: 1.18;
+  line-height: 1.16;
   color: var(--text);
   margin-bottom: 16px;
 }
@@ -135,8 +136,8 @@ code {
 
 .section-lead {
   color: var(--text-muted);
-  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.14rem);
-  line-height: 1.68;
+  font-size: clamp(1.04rem, 0.98rem + 0.22vw, 1.2rem);
+  line-height: 1.7;
 }
 
 .section-lead a {
@@ -153,10 +154,10 @@ code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 12px 22px;
-  border-radius: 10px;
-  font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 11px;
+  font-size: clamp(0.96rem, 0.94rem + 0.16vw, 1.125rem);
   font-weight: 600;
   text-decoration: none;
   border: 1px solid transparent;
@@ -207,8 +208,8 @@ a:focus-visible {
 }
 
 .btn-sm {
-  padding: 9px 16px;
-  font-size: 0.9375rem;
+  padding: 10px 18px;
+  font-size: clamp(0.9375rem, 0.92rem + 0.1vw, 1.02rem);
   border-radius: 9px;
 }
 
@@ -281,7 +282,7 @@ a:focus-visible {
 .nav-link {
   position: relative;
   text-decoration: none;
-  font-size: clamp(0.9375rem, 0.91rem + 0.1vw, 1rem);
+  font-size: clamp(0.96rem, 0.93rem + 0.12vw, 1.0625rem);
   font-weight: 500;
   color: var(--text-soft);
   padding: 6px 0;
@@ -329,7 +330,7 @@ a:focus-visible {
 
 /* ==================== HERO ==================== */
 .hero-section {
-  padding: clamp(56px, 6vw, 100px) 0 clamp(72px, 7vw, 112px);
+  padding: clamp(60px, 6.5vw, 112px) 0 clamp(76px, 7vw, 118px);
   background:
     radial-gradient(circle at 85% 15%, rgba(244, 63, 94, 0.12), transparent 36%),
     radial-gradient(circle at 12% 75%, rgba(56, 189, 248, 0.08), transparent 38%);
@@ -337,8 +338,8 @@ a:focus-visible {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.8fr);
-  gap: clamp(36px, 4.5vw, 84px);
+  grid-template-columns: minmax(0, 1.22fr) minmax(360px, 0.78fr);
+  gap: clamp(40px, 5vw, 96px);
   align-items: center;
 }
 
@@ -346,14 +347,14 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 16px;
+  padding: 8px 18px;
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text-soft);
-  font-size: clamp(0.85rem, 0.82rem + 0.12vw, 0.95rem);
+  font-size: clamp(0.88rem, 0.85rem + 0.12vw, 0.98rem);
   font-weight: 500;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .status-dot {
@@ -366,11 +367,11 @@ a:focus-visible {
 
 .hero-title {
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: clamp(2.2rem, 2.05rem + 1.45vw, 3.5rem);
+  font-size: clamp(2.35rem, 2.15rem + 1.6vw, 3.75rem);
   font-weight: 800;
-  line-height: 1.13;
+  line-height: 1.12;
   letter-spacing: -0.02em;
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 
 .hero-title span {
@@ -379,43 +380,43 @@ a:focus-visible {
 }
 
 .hero-subtitle {
-  font-size: clamp(1.04rem, 0.98rem + 0.28vw, 1.2rem);
-  line-height: 1.72;
+  font-size: clamp(1.1rem, 1.02rem + 0.3vw, 1.28rem);
+  line-height: 1.74;
   color: var(--text-muted);
-  max-width: 66ch;
-  margin-bottom: 32px;
+  max-width: 72ch;
+  margin-bottom: 36px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 38px;
+  gap: 16px;
+  margin-bottom: 42px;
 }
 
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  max-width: 720px;
+  gap: 20px;
+  max-width: 840px;
 }
 
 .hero-stat {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 16px 18px;
+  padding: 20px 22px;
 }
 
 .hero-stat strong {
   display: block;
-  font-size: clamp(1rem, 0.96rem + 0.15vw, 1.12rem);
+  font-size: clamp(1.08rem, 1rem + 0.22vw, 1.25rem);
   color: var(--text);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .hero-stat span {
-  font-size: 0.85rem;
+  font-size: 0.94rem;
   color: var(--text-muted);
 }
 
@@ -426,7 +427,7 @@ a:focus-visible {
 
 .hero-portrait-card {
   position: relative;
-  width: min(490px, 100%);
+  width: min(540px, 100%);
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border);
@@ -462,13 +463,13 @@ a:focus-visible {
 /* ==================== ABOUT ==================== */
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(300px, 0.75fr) minmax(0, 1.25fr);
-  gap: clamp(32px, 4.5vw, 72px);
+  grid-template-columns: minmax(340px, 0.74fr) minmax(0, 1.26fr);
+  gap: clamp(36px, 5vw, 84px);
   align-items: start;
 }
 
 .about-photo-frame {
-  max-width: 520px;
+  max-width: 560px;
   width: 100%;
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -486,8 +487,8 @@ a:focus-visible {
 .about-text {
   color: var(--text-soft);
   margin-bottom: 18px;
-  font-size: clamp(1.04rem, 0.99rem + 0.22vw, 1.1875rem);
-  line-height: 1.75;
+  font-size: clamp(1.0625rem, 1.02rem + 0.22vw, 1.25rem);
+  line-height: 1.76;
 }
 
 .tab-titles {
@@ -606,25 +607,25 @@ a:focus-visible {
 
 .skill-group-header h3 {
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: clamp(1.08rem, 1.02rem + 0.25vw, 1.24rem);
+  font-size: clamp(1.3rem, 1.2rem + 0.45vw, 1.75rem);
   font-weight: 700;
 }
 
 .skill-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 11px;
 }
 
 .skill-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
+  gap: 9px;
+  padding: 10px 15px;
   border-radius: 9px;
   background: var(--bg);
   border: 1px solid var(--border);
-  font-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1.04rem);
+  font-size: clamp(0.95rem, 0.93rem + 0.16vw, 1.125rem);
   color: var(--text-soft);
   font-weight: 500;
 }
@@ -752,7 +753,7 @@ a:focus-visible {
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  gap: 30px;
 }
 
 .project-card {
@@ -820,39 +821,39 @@ a:focus-visible {
 }
 
 .project-card-body {
-  padding: 24px;
+  padding: 26px;
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 16px;
+  gap: 18px;
 }
 
 .project-title-row h3 {
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: clamp(1.24rem, 1.12rem + 0.4vw, 1.55rem);
+  font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.625rem);
   font-weight: 700;
   line-height: 1.28;
   margin-bottom: 6px;
 }
 
 .project-repo-slug {
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   color: var(--secondary);
 }
 
 .project-desc {
   color: var(--text-soft);
-  font-size: clamp(0.96rem, 0.92rem + 0.16vw, 1.0625rem);
-  line-height: 1.65;
+  font-size: clamp(1rem, 0.98rem + 0.14vw, 1.125rem);
+  line-height: 1.68;
 }
 
 .project-features {
-  padding-left: 18px;
+  padding-left: 20px;
   color: var(--text-muted);
-  font-size: clamp(0.9rem, 0.87rem + 0.14vw, 0.97rem);
-  line-height: 1.58;
+  font-size: clamp(0.94rem, 0.91rem + 0.14vw, 1.02rem);
+  line-height: 1.62;
   display: grid;
-  gap: 7px;
+  gap: 8px;
 }
 
 .project-tech-list {
@@ -863,8 +864,8 @@ a:focus-visible {
 
 .tech-tag {
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.82rem;
-  padding: 5px 10px;
+  font-size: 0.86rem;
+  padding: 6px 11px;
   border-radius: 7px;
   background: var(--bg);
   border: 1px solid var(--border);
@@ -1026,13 +1027,14 @@ a:focus-visible {
 
 .service-card h3 {
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 1.18rem;
+  font-size: clamp(1.35rem, 1.25rem + 0.5vw, 1.8rem);
   font-weight: 700;
 }
 
 .service-card p {
   color: var(--text-muted);
-  font-size: 0.94rem;
+  font-size: clamp(1rem, 0.96rem + 0.15vw, 1.1rem);
+  line-height: 1.68;
   flex: 1;
 }
 
@@ -1072,8 +1074,8 @@ a:focus-visible {
 
 .contact-card h3 {
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 1.12rem;
-  margin-bottom: 14px;
+  font-size: clamp(1.3rem, 1.2rem + 0.45vw, 1.7rem);
+  margin-bottom: 16px;
 }
 
 .contact-links-list {
@@ -1214,24 +1216,24 @@ a:focus-visible {
 
 .footer-brand strong {
   display: block;
-  font-size: 1.04rem;
+  font-size: 1.1rem;
 }
 
 .footer-brand span,
 .footer-copy {
-  font-size: clamp(0.875rem, 0.85rem + 0.08vw, 0.9375rem);
+  font-size: clamp(0.9rem, 0.88rem + 0.1vw, 1rem);
   color: var(--text-muted);
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 22px;
 }
 
 .footer-links a {
   text-decoration: none;
-  font-size: clamp(0.875rem, 0.85rem + 0.08vw, 0.9375rem);
+  font-size: clamp(0.9rem, 0.88rem + 0.1vw, 1rem);
   color: var(--text-soft);
 }
 
