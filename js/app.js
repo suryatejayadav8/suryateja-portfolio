@@ -451,7 +451,7 @@
                   class="btn btn-outline btn-sm"
                 >
                   <i class="fa-brands fa-github" aria-hidden="true"></i>
-                  <span>GitHub</span>
+                  <span>GitHub Repository</span>
                 </a>
                 ${
                   project.liveUrl
@@ -610,7 +610,7 @@
       els.allReposToggle.setAttribute("aria-expanded", String(willOpen));
       els.allReposToggle.querySelector("span").textContent = willOpen
         ? "Hide Live GitHub Repo Directory"
-        : "View All 10 Public GitHub Repositories";
+        : "View All Public GitHub Repositories";
     });
 
     els.modalClose?.addEventListener("click", closeProjectModal);
