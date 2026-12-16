@@ -619,52 +619,196 @@
     });
   }
 
-  /* ---------------- Contact Form (Preserves Google Sheets Script) ---------------- */
+  /* ---------------- Contact / Collaboration Form (Google Apps Script + Google Sheets) ---------------- */
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  }
+
+  function isValidPhone(phone) {
+    if (!phone) return true;
+    const digits = phone.replace(/[^\d]/g, "");
+    return digits.length >= 7 && digits.length <= 15 && /^[+\d\s().-]+$/.test(phone);
+  }
+
+  function generateSubmissionId() {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(
+      now.getHours()
+    )}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+    const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return `COL-${stamp}-${rand}`;
+  }
+
+  function showContactStatus(type, message) {
+    if (!els.contactStatus) return;
+    els.contactStatus.hidden = false;
+    els.contactStatus.className = `form-status ${type === "success" ? "is-success" : "is-error"}`;
+    els.contactStatus.textContent = message;
+  }
+
   function initContactForm() {
     if (!els.contactForm) return;
 
+    let isSubmitting = false;
+    let lastSubmissionFingerprint = "";
+    let lastSubmissionTime = 0;
+
     els.contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (!els.contactForm.checkValidity()) {
-        els.contactForm.reportValidity();
+      if (isSubmitting) return;
+
+      const formData = new FormData(els.contactForm);
+      const honeypot = String(formData.get("website") || "").trim();
+      if (honeypot) {
+        showContactStatus("error", "Submission blocked.");
         return;
       }
 
+      const fullName = String(formData.get("Name") || "").trim();
+      const email = String(formData.get("Email") || "").trim();
+      const phone = String(formData.get("Phone") || "").trim();
+      const company = String(formData.get("Company") || "").trim();
+      const collaborationType = String(formData.get("CollaborationType") || "").trim();
+      const subject = String(formData.get("Subject") || "").trim();
+      const message = String(formData.get("Message") || "").trim();
+
+      if (fullName.length < 2 || fullName.length > 100) {
+        showContactStatus("error", "Please enter your full name (2–100 characters).");
+        els.contactForm.querySelector('[name="Name"]')?.focus();
+        return;
+      }
+      if (!isValidEmail(email)) {
+        showContactStatus("error", "Please enter a valid email address.");
+        els.contactForm.querySelector('[name="Email"]')?.focus();
+        return;
+      }
+      if (!isValidPhone(phone)) {
+        showContactStatus("error", "Please enter a valid phone number or leave it blank.");
+        els.contactForm.querySelector('[name="Phone"]')?.focus();
+        return;
+      }
+      if (!collaborationType) {
+        showContactStatus("error", "Please select a collaboration type.");
+        els.contactForm.querySelector('[name="CollaborationType"]')?.focus();
+        return;
+      }
+      if (subject.length < 3 || subject.length > 150) {
+        showContactStatus("error", "Please enter a subject (3–150 characters).");
+        els.contactForm.querySelector('[name="Subject"]')?.focus();
+        return;
+      }
+      if (message.length < 10 || message.length > 3000) {
+        showContactStatus("error", "Please enter a message of at least 10 characters.");
+        els.contactForm.querySelector('[name="Message"]')?.focus();
+        return;
+      }
+
+      const fingerprint = `${email.toLowerCase()}|${subject}|${message}`;
+      if (fingerprint === lastSubmissionFingerprint && Date.now() - lastSubmissionTime < 30000) {
+        showContactStatus(
+          "error",
+          "This collaboration request was already submitted moments ago. Please wait before sending again."
+        );
+        return;
+      }
+
+      isSubmitting = true;
       if (els.contactSubmitBtn) {
         els.contactSubmitBtn.disabled = true;
         els.contactSubmitBtn.innerHTML =
-          '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> <span>Sending…</span>';
+          '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> <span>Saving to Google Drive…</span>';
       }
       if (els.contactStatus) {
         els.contactStatus.hidden = true;
         els.contactStatus.className = "form-status";
       }
 
+      const now = new Date();
+      const submissionId = generateSubmissionId();
+      const payload = {
+        submissionId,
+        fullName,
+        email,
+        phone,
+        company,
+        collaborationType,
+        subject,
+        message,
+        submissionDate: now.toLocaleDateString("en-CA"), // YYYY-MM-DD
+        submissionTime: now.toLocaleTimeString("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }),
+        submittedAtIso: now.toISOString(),
+        sourceOrigin: window.location.origin,
+        website: ""
+      };
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
       try {
-        await fetch(GOOGLE_SCRIPT_URL, {
+        // Use text/plain JSON body (CORS-simple request) so Google Apps Script responds
+        // with readable JSON without failing an OPTIONS preflight or hiding errors with no-cors.
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
-          body: new FormData(els.contactForm),
-          mode: "no-cors"
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          redirect: "follow",
+          signal: controller.signal
         });
+
+        let result = null;
+        const contentType = response.headers.get("content-type") || "";
+        if (contentType.includes("application/json")) {
+          result = await response.json();
+        } else {
+          const text = await response.text();
+          try {
+            result = JSON.parse(text);
+          } catch {
+            result = null;
+          }
+        }
+
+        if (!response.ok || !result || result.success !== true) {
+          const serverError =
+            (result && (result.error || result.message)) ||
+            `Google Drive endpoint returned HTTP ${response.status}.`;
+          throw new Error(serverError);
+        }
+
+        lastSubmissionFingerprint = fingerprint;
+        lastSubmissionTime = Date.now();
         els.contactForm.reset();
-        if (els.contactStatus) {
-          els.contactStatus.hidden = false;
-          els.contactStatus.classList.add("is-success");
-          els.contactStatus.textContent =
-            "Message sent successfully. Thank you for reaching out!";
-        }
-      } catch {
-        if (els.contactStatus) {
-          els.contactStatus.hidden = false;
-          els.contactStatus.classList.add("is-error");
-          els.contactStatus.textContent =
-            "Could not send your message right now. Please try emailing directly.";
-        }
+
+        const confirmedId = result.submissionId || submissionId;
+        showContactStatus(
+          "success",
+          `Collaboration request saved to Google Drive (Reference ID: ${confirmedId}). Thank you for reaching out!`
+        );
+      } catch (error) {
+        const isAbort = error && error.name === "AbortError";
+        const detail = isAbort
+          ? "Request timed out while contacting Google Drive."
+          : error && error.message
+          ? error.message
+          : "Network or authorization error reaching the Google Apps Script endpoint.";
+
+        showContactStatus(
+          "error",
+          `Failed to store submission: ${detail} Please verify the Google Apps Script Web App access is set to "Anyone" or email suraytejayadav8888@gmail.com directly.`
+        );
       } finally {
+        clearTimeout(timeoutId);
+        isSubmitting = false;
         if (els.contactSubmitBtn) {
           els.contactSubmitBtn.disabled = false;
           els.contactSubmitBtn.innerHTML =
-            '<i class="fa-regular fa-paper-plane" aria-hidden="true"></i> <span>Send Message</span>';
+            '<i class="fa-regular fa-paper-plane" aria-hidden="true"></i> <span>Send Collaboration Request</span>';
         }
       }
     });

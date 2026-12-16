@@ -1164,20 +1164,43 @@ a:focus-visible {
 }
 
 .form-field input,
+.form-field select,
 .form-field textarea {
   width: 100%;
-  padding: 11px 14px;
+  padding: 12px 14px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text);
   font-family: inherit;
-  font-size: 0.94rem;
+  font-size: 0.98rem;
 }
 
 .form-field input:focus,
+.form-field select:focus,
 .form-field textarea:focus {
   border-color: var(--secondary);
+  outline: none;
+}
+
+.req-mark {
+  color: var(--accent);
+}
+
+.opt-mark {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .form-status {

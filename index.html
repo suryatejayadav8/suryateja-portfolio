@@ -12,7 +12,7 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
-  <link rel="stylesheet" href="./style.css?v=20261217-5">
+  <link rel="stylesheet" href="./style.css?v=20261217-6">
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to main content</a>
@@ -361,35 +361,65 @@
           </div>
 
           <article class="contact-card contact-form-card">
-            <h3>Send a Message</h3>
-            <p class="form-note">Messages are delivered directly via the portfolio contact sheet.</p>
-            <form name="submit-to-google-sheet" class="contact-form">
+            <h3>Start a Collaboration</h3>
+            <p class="form-note">Submit your details below — validated submissions are recorded directly in my Google Drive spreadsheet.</p>
+            <form id="collaborationForm" name="submit-to-google-sheet" class="contact-form" novalidate>
+              <!-- Anti-spam honeypot field (hidden from real users) -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="contactWebsite">Website</label>
+                <input id="contactWebsite" type="text" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
               <div class="form-row">
                 <div class="form-field">
-                  <label for="contactName">Your Name</label>
-                  <input id="contactName" type="text" name="Name" placeholder="e.g. Recruiter / Teammate" required>
+                  <label for="contactName">Full Name <span class="req-mark">*</span></label>
+                  <input id="contactName" type="text" name="Name" placeholder="e.g. Priya Sharma" required minlength="2" maxlength="100" autocomplete="name">
                 </div>
                 <div class="form-field">
-                  <label for="contactEmail">Your Email</label>
-                  <input id="contactEmail" type="email" name="Email" placeholder="you@example.com" required>
+                  <label for="contactEmail">Email Address <span class="req-mark">*</span></label>
+                  <input id="contactEmail" type="email" name="Email" placeholder="you@company.com" required maxlength="150" autocomplete="email">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="contactPhone">Phone Number <span class="opt-mark">(Optional)</span></label>
+                  <input id="contactPhone" type="tel" name="Phone" placeholder="+91 98765 43210" maxlength="25" autocomplete="tel">
+                </div>
+                <div class="form-field">
+                  <label for="contactCompany">Company / Organization <span class="opt-mark">(Optional)</span></label>
+                  <input id="contactCompany" type="text" name="Company" placeholder="e.g. Acme Tech / University" maxlength="120" autocomplete="organization">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="contactCollabType">Collaboration Type <span class="req-mark">*</span></label>
+                  <select id="contactCollabType" name="CollaborationType" required>
+                    <option value="">Select collaboration type…</option>
+                    <option value="Job / Internship Opportunity">Job / Internship Opportunity</option>
+                    <option value="Full-Stack / Java Development">Full-Stack / Java Development</option>
+                    <option value="DevOps & Cloud Automation">DevOps &amp; Cloud Automation</option>
+                    <option value="Python / Web Project">Python / Web Project</option>
+                    <option value="Freelance / General Inquiry">Freelance / General Inquiry</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="contactSubject">Subject <span class="req-mark">*</span></label>
+                  <input id="contactSubject" type="text" name="Subject" placeholder="Role inquiry or project scope" required minlength="3" maxlength="150">
                 </div>
               </div>
 
               <div class="form-field">
-                <label for="contactSubject">Subject</label>
-                <input id="contactSubject" type="text" name="Subject" placeholder="Role inquiry or project collaboration" required>
-              </div>
-
-              <div class="form-field">
-                <label for="contactMessage">Message</label>
-                <textarea id="contactMessage" name="Message" rows="5" placeholder="Write your message here…" required></textarea>
+                <label for="contactMessage">Message <span class="req-mark">*</span></label>
+                <textarea id="contactMessage" name="Message" rows="5" placeholder="Share project details, timeline, or collaboration goals…" required minlength="10" maxlength="3000"></textarea>
               </div>
 
               <div id="contactStatus" class="form-status" role="status" aria-live="polite" hidden></div>
 
               <button type="submit" id="contactSubmitBtn" class="btn btn-primary btn-full">
                 <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
-                <span>Send Message</span>
+                <span>Send Collaboration Request</span>
               </button>
             </form>
           </article>
@@ -428,7 +458,7 @@
     </div>
   </div>
 
-  <script src="./js/projects-data.js?v=20261217-5"></script>
-  <script src="./js/app.js?v=20261217-5"></script>
+  <script src="./js/projects-data.js?v=20261217-6"></script>
+  <script src="./js/app.js?v=20261217-6"></script>
 </body>
 </html>
