@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="smbg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1522"/>
+      <stop offset="100%" stop-color="#14291f"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#smbg)"/>
+  <rect x="48" y="42" width="544" height="276" rx="16" fill="#111827" stroke="#22c55e" stroke-opacity="0.35"/>
+  <rect x="48" y="42" width="544" height="44" rx="16" fill="#162231"/>
+  <circle cx="76" cy="64" r="7" fill="#22c55e"/>
+  <text x="96" y="69" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="700">Spring MVC 6 · Employee Directory</text>
+  <rect x="460" y="52" width="112" height="24" rx="6" fill="#22c55e"/>
+  <text x="516" y="68" fill="#052e16" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">+ Add Employee</text>
+  <rect x="72" y="106" width="496" height="32" rx="6" fill="#1e293b"/>
+  <text x="90" y="126" fill="#94a3b8" font-family="monospace" font-size="11">EMP_ID</text>
+  <text x="190" y="126" fill="#94a3b8" font-family="monospace" font-size="11">NAME</text>
+  <text x="340" y="126" fill="#94a3b8" font-family="monospace" font-size="11">DEPARTMENT</text>
+  <text x="480" y="126" fill="#94a3b8" font-family="monospace" font-size="11">ACTIONS</text>
+  <rect x="72" y="148" width="496" height="42" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="90" y="174" fill="#4ade80" font-family="monospace" font-size="12">E101</text>
+  <text x="190" y="174" fill="#e2e8f0" font-family="sans-serif" font-size="12">Vamsi Krishna</text>
+  <text x="340" y="174" fill="#94a3b8" font-family="sans-serif" font-size="12">Training &amp; Dev</text>
+  <rect x="476" y="160" width="38" height="20" rx="4" fill="#334155"/>
+  <rect x="520" y="160" width="38" height="20" rx="4" fill="#ef4444" fill-opacity="0.35"/>
+  <rect x="72" y="198" width="496" height="42" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="90" y="224" fill="#4ade80" font-family="monospace" font-size="12">E102</text>
+  <text x="190" y="224" fill="#e2e8f0" font-family="sans-serif" font-size="12">Sudha Rani</text>
+  <text x="340" y="224" fill="#94a3b8" font-family="sans-serif" font-size="12">Computer Science</text>
+  <rect x="476" y="210" width="38" height="20" rx="4" fill="#334155"/>
+  <rect x="520" y="210" width="38" height="20" rx="4" fill="#ef4444" fill-opacity="0.35"/>
+  <rect x="72" y="254" width="496" height="40" rx="8" fill="#162231"/>
+  <text x="320" y="278" fill="#86efac" font-family="monospace" font-size="11" text-anchor="middle">JdbcTemplate · RowMapper · Jakarta JSP/JSTL · MySQL</text>
+</svg>

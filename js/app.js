@@ -1,0 +1,687 @@
+(() => {
+  "use strict";
+
+  const DATA = window.PORTFOLIO_DATA;
+  const GITHUB_USER = DATA.githubUsername;
+  const CACHE_KEY = "suryateja_gh_cache_v1";
+  const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
+  const GOOGLE_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbz01jx_1Ok1MzfdQKw3j2mk7nF8aMfOB3Mw5CC8FIXrIvnVBt6UmHfZM4yAuWUhvNS6/exec";
+
+  const state = {
+    activeCategory: "All",
+    searchQuery: "",
+    liveReposByName: new Map(),
+    allLiveRepos: [],
+    profileData: null,
+    githubSyncStatus: "loading" // loading | live | cached | fallback
+  };
+
+  const els = {};
+
+  function cacheDom() {
+    els.navMenu = document.getElementById("navMenu");
+    els.navToggle = document.getElementById("navToggle");
+    els.navClose = document.getElementById("navClose");
+    els.navLinks = Array.from(document.querySelectorAll(".nav-link"));
+    els.tabButtons = Array.from(document.querySelectorAll("[data-tab-target]"));
+    els.tabPanels = Array.from(document.querySelectorAll("[data-tab-panel]"));
+    els.skillsGrid = document.getElementById("skillsGrid");
+    els.categoryFilters = document.getElementById("categoryFilters");
+    els.projectSearch = document.getElementById("projectSearch");
+    els.projectsGrid = document.getElementById("projectsGrid");
+    els.projectsCount = document.getElementById("projectsCount");
+    els.githubSyncBanner = document.getElementById("githubSyncBanner");
+    els.githubSyncText = document.getElementById("githubSyncText");
+    els.githubRetryBtn = document.getElementById("githubRetryBtn");
+    els.heroRepoCount = document.getElementById("heroRepoCount");
+    els.allReposToggle = document.getElementById("allReposToggle");
+    els.allReposDrawer = document.getElementById("allReposDrawer");
+    els.allReposList = document.getElementById("allReposList");
+    els.modal = document.getElementById("projectModal");
+    els.modalBody = document.getElementById("projectModalBody");
+    els.modalClose = document.getElementById("projectModalClose");
+    els.contactForm = document.forms["submit-to-google-sheet"];
+    els.contactStatus = document.getElementById("contactStatus");
+    els.contactSubmitBtn = document.getElementById("contactSubmitBtn");
+    els.currentYear = document.getElementById("currentYear");
+  }
+
+  function escapeHtml(value) {
+    if (value === null || value === undefined) return "";
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatDate(isoString) {
+    if (!isoString) return "Recently";
+    const parsed = new Date(isoString);
+    if (Number.isNaN(parsed.getTime())) return "Recently";
+    return parsed.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric"
+    });
+  }
+
+  /* ---------------- Navigation & Scroll Spy ---------------- */
+  function openNav() {
+    if (!els.navMenu) return;
+    els.navMenu.classList.add("is-open");
+    els.navToggle?.setAttribute("aria-expanded", "true");
+  }
+
+  function closeNav() {
+    if (!els.navMenu) return;
+    els.navMenu.classList.remove("is-open");
+    els.navToggle?.setAttribute("aria-expanded", "false");
+  }
+
+  function initNavigation() {
+    els.navToggle?.addEventListener("click", openNav);
+    els.navClose?.addEventListener("click", closeNav);
+    els.navLinks.forEach((link) => {
+      link.addEventListener("click", closeNav);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeNav();
+        closeProjectModal();
+      }
+    });
+
+    const sections = Array.from(document.querySelectorAll("section[id], header[id]"));
+    if ("IntersectionObserver" in window && sections.length > 0) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute("id");
+            els.navLinks.forEach((link) => {
+              const isMatch = link.getAttribute("href") === `#${id}`;
+              link.classList.toggle("active", isMatch);
+            });
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 }
+      );
+      sections.forEach((section) => observer.observe(section));
+    }
+  }
+
+  /* ---------------- About Tabs ---------------- */
+  function initTabs() {
+    els.tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tabTarget;
+        els.tabButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active-link", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        els.tabPanels.forEach((panel) => {
+          const active = panel.dataset.tabPanel === target;
+          panel.classList.toggle("active-tab", active);
+          panel.hidden = !active;
+        });
+      });
+    });
+  }
+
+  /* ---------------- Skills ---------------- */
+  function renderSkills() {
+    if (!els.skillsGrid) return;
+    els.skillsGrid.innerHTML = DATA.skills
+      .map(
+        (group) => `
+        <article class="skill-group-card">
+          <div class="skill-group-header">
+            <span class="skill-group-icon" aria-hidden="true"><i class="${escapeHtml(group.icon)}"></i></span>
+            <h3>${escapeHtml(group.group)}</h3>
+          </div>
+          <div class="skill-pills">
+            ${group.items
+              .map(
+                (item) => `
+                <span class="skill-pill">
+                  <i class="${escapeHtml(item.iconClass)}" aria-hidden="true"></i>
+                  <span>${escapeHtml(item.name)}</span>
+                </span>
+              `
+              )
+              .join("")}
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  /* ---------------- GitHub REST API ---------------- */
+  function readGithubCache() {
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || Date.now() - parsed.savedAt > CACHE_TTL_MS) return null;
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeGithubCache(profile, repos) {
+    try {
+      sessionStorage.setItem(
+        CACHE_KEY,
+        JSON.stringify({ savedAt: Date.now(), profile, repos })
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  async function fetchAllPublicRepos() {
+    const repos = [];
+    let page = 1;
+    while (true) {
+      const url = `https://api.github.com/users/${encodeURIComponent(
+        GITHUB_USER
+      )}/repos?per_page=100&page=${page}&sort=updated`;
+      const response = await fetch(url, {
+        headers: { Accept: "application/vnd.github+json" }
+      });
+      if (!response.ok) {
+        throw new Error(`GitHub API returned HTTP ${response.status}`);
+      }
+      const batch = await response.json();
+      if (!Array.isArray(batch) || batch.length === 0) break;
+      repos.push(...batch);
+      if (batch.length < 100) break;
+      page += 1;
+    }
+    return repos;
+  }
+
+  async function fetchGithubProfile() {
+    const url = `https://api.github.com/users/${encodeURIComponent(GITHUB_USER)}`;
+    const response = await fetch(url, {
+      headers: { Accept: "application/vnd.github+json" }
+    });
+    if (!response.ok) {
+      throw new Error(`GitHub profile API returned HTTP ${response.status}`);
+    }
+    return response.json();
+  }
+
+  function applyGithubData(profile, repos, statusLabel) {
+    state.profileData = profile || null;
+    state.allLiveRepos = Array.isArray(repos) ? repos : [];
+    state.liveReposByName = new Map(
+      state.allLiveRepos.map((repo) => [repo.name, repo])
+    );
+    state.githubSyncStatus = statusLabel;
+
+    if (els.heroRepoCount && profile && typeof profile.public_repos === "number") {
+      els.heroRepoCount.textContent = `${profile.public_repos} Public Repos`;
+    }
+
+    updateSyncBanner();
+    renderProjects();
+    renderAllReposList();
+  }
+
+  function updateSyncBanner() {
+    if (!els.githubSyncBanner || !els.githubSyncText) return;
+    els.githubSyncBanner.dataset.status = state.githubSyncStatus;
+
+    if (state.githubSyncStatus === "loading") {
+      els.githubSyncText.textContent = "Syncing live repository metrics from GitHub API…";
+      if (els.githubRetryBtn) els.githubRetryBtn.hidden = true;
+    } else if (state.githubSyncStatus === "live" || state.githubSyncStatus === "cached") {
+      const count = state.allLiveRepos.length || DATA.projects.length;
+      els.githubSyncText.textContent = `Synced ${count} public repositories live from GitHub (@${GITHUB_USER}).`;
+      if (els.githubRetryBtn) els.githubRetryBtn.hidden = true;
+    } else {
+      els.githubSyncText.textContent =
+        "Showing verified repository snapshot (GitHub API rate limit or offline fallback).";
+      if (els.githubRetryBtn) els.githubRetryBtn.hidden = false;
+    }
+  }
+
+  async function loadGithubData(forceRefresh = false) {
+    state.githubSyncStatus = "loading";
+    updateSyncBanner();
+
+    if (!forceRefresh) {
+      const cached = readGithubCache();
+      if (cached) {
+        applyGithubData(cached.profile, cached.repos, "cached");
+        return;
+      }
+    }
+
+    try {
+      const [profile, repos] = await Promise.all([
+        fetchGithubProfile(),
+        fetchAllPublicRepos()
+      ]);
+      writeGithubCache(profile, repos);
+      applyGithubData(profile, repos, "live");
+    } catch {
+      applyGithubData(null, [], "fallback");
+    }
+  }
+
+  /* ---------------- Projects Filtering & Rendering ---------------- */
+  function getCategories() {
+    const categories = ["All", "Full Stack", "Java", "DevOps & CI/CD", "Python", "Web Development", "Database"];
+    return categories.map((cat) => {
+      const count =
+        cat === "All"
+          ? DATA.projects.length
+          : DATA.projects.filter((p) => p.categories.includes(cat)).length;
+      return { name: cat, count };
+    });
+  }
+
+  function renderCategoryFilters() {
+    if (!els.categoryFilters) return;
+    const cats = getCategories();
+    els.categoryFilters.innerHTML = cats
+      .map(
+        ({ name, count }) => `
+        <button
+          type="button"
+          class="filter-chip ${state.activeCategory === name ? "active" : ""}"
+          data-category="${escapeHtml(name)}"
+          aria-pressed="${state.activeCategory === name}"
+        >
+          <span>${escapeHtml(name)}</span>
+          <span class="chip-count">${count}</span>
+        </button>
+      `
+      )
+      .join("");
+
+    els.categoryFilters.querySelectorAll(".filter-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeCategory = btn.dataset.category;
+        renderCategoryFilters();
+        renderProjects();
+      });
+    });
+  }
+
+  function getFilteredProjects() {
+    const query = state.searchQuery.trim().toLowerCase();
+    return DATA.projects.filter((project) => {
+      const matchesCat =
+        state.activeCategory === "All" ||
+        project.categories.includes(state.activeCategory);
+      if (!matchesCat) return false;
+      if (!query) return true;
+
+      const haystack = [
+        project.title,
+        project.repoName,
+        project.shortDescription,
+        project.status,
+        ...project.technologies,
+        ...project.features,
+        ...project.categories
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(query);
+    });
+  }
+
+  function getMergedRepoMeta(project) {
+    const live = state.liveReposByName.get(project.repoName);
+    if (!live) {
+      return {
+        language: project.fallbackMeta.language,
+        stars: project.fallbackMeta.stars,
+        forks: project.fallbackMeta.forks,
+        updatedAt: project.fallbackMeta.updatedAt,
+        isLive: false
+      };
+    }
+    return {
+      language: live.language || project.fallbackMeta.language,
+      stars: typeof live.stargazers_count === "number" ? live.stargazers_count : 0,
+      forks: typeof live.forks_count === "number" ? live.forks_count : 0,
+      updatedAt: live.updated_at || project.fallbackMeta.updatedAt,
+      isLive: true
+    };
+  }
+
+  function renderProjects() {
+    if (!els.projectsGrid) return;
+    const filtered = getFilteredProjects();
+
+    if (els.projectsCount) {
+      els.projectsCount.textContent = `Showing ${filtered.length} of ${DATA.projects.length} projects`;
+    }
+
+    if (filtered.length === 0) {
+      els.projectsGrid.innerHTML = `
+        <div class="empty-projects">
+          <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+          <h3>No matching projects found</h3>
+          <p>Try clearing your search query or switching to the All category.</p>
+          <button type="button" class="btn btn-primary" id="resetProjectsFilterBtn">Reset Filters</button>
+        </div>
+      `;
+      document
+        .getElementById("resetProjectsFilterBtn")
+        ?.addEventListener("click", () => {
+          state.activeCategory = "All";
+          state.searchQuery = "";
+          if (els.projectSearch) els.projectSearch.value = "";
+          renderCategoryFilters();
+          renderProjects();
+        });
+      return;
+    }
+
+    els.projectsGrid.innerHTML = filtered
+      .map((project) => {
+        const meta = getMergedRepoMeta(project);
+        const topTechs = project.technologies.slice(0, 6);
+        const extraTechCount = project.technologies.length - topTechs.length;
+
+        return `
+          <article class="project-card">
+            <div class="project-thumb-wrap">
+              <img
+                src="${escapeHtml(project.thumbnail)}"
+                alt="${escapeHtml(project.thumbnailAlt)}"
+                loading="lazy"
+                width="640"
+                height="360"
+              >
+              <span class="project-status-badge">${escapeHtml(project.status)}</span>
+              <span class="project-cat-badge">${escapeHtml(project.category)}</span>
+            </div>
+
+            <div class="project-card-body">
+              <div class="project-title-row">
+                <h3>${escapeHtml(project.title)}</h3>
+                <code class="project-repo-slug">${escapeHtml(project.repoName)}</code>
+              </div>
+
+              <p class="project-desc">${escapeHtml(project.shortDescription)}</p>
+
+              <ul class="project-features">
+                ${project.features
+                  .map((feat) => `<li>${escapeHtml(feat)}</li>`)
+                  .join("")}
+              </ul>
+
+              <div class="project-tech-list">
+                ${topTechs
+                  .map((tech) => `<span class="tech-tag">${escapeHtml(tech)}</span>`)
+                  .join("")}
+                ${
+                  extraTechCount > 0
+                    ? `<span class="tech-tag tech-tag-more">+${extraTechCount} more</span>`
+                    : ""
+                }
+              </div>
+
+              <div class="project-meta-row" title="Repository metadata">
+                <span><i class="fa-solid fa-code" aria-hidden="true"></i> ${escapeHtml(meta.language)}</span>
+                <span><i class="fa-regular fa-star" aria-hidden="true"></i> ${meta.stars}</span>
+                <span><i class="fa-solid fa-code-fork" aria-hidden="true"></i> ${meta.forks}</span>
+                <span><i class="fa-regular fa-clock" aria-hidden="true"></i> ${escapeHtml(formatDate(meta.updatedAt))}</span>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  href="${escapeHtml(project.githubUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline btn-sm"
+                >
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+                ${
+                  project.liveUrl
+                    ? `<a
+                        href="${escapeHtml(project.liveUrl)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-primary btn-sm"
+                      >
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        <span>Live Demo</span>
+                      </a>`
+                    : ""
+                }
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-sm"
+                  data-project-detail="${escapeHtml(project.repoName)}"
+                >
+                  <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                  <span>Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    els.projectsGrid.querySelectorAll("[data-project-detail]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openProjectModal(btn.dataset.projectDetail);
+      });
+    });
+  }
+
+  function renderAllReposList() {
+    if (!els.allReposList) return;
+    if (!state.allLiveRepos.length) {
+      els.allReposList.innerHTML = `<p class="muted-note">Live repository list unavailable right now. View all repositories directly on <a href="https://github.com/${escapeHtml(
+        GITHUB_USER
+      )}?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>`;
+      return;
+    }
+
+    els.allReposList.innerHTML = state.allLiveRepos
+      .map(
+        (repo) => `
+        <a
+          class="live-repo-row"
+          href="${escapeHtml(repo.html_url)}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="live-repo-main">
+            <strong>${escapeHtml(repo.name)}</strong>
+            <span>${escapeHtml(repo.description || "Repository without GitHub summary — inspected directly in portfolio.")}</span>
+          </div>
+          <div class="live-repo-stats">
+            <span>${escapeHtml(repo.language || "Mixed")}</span>
+            <span>★ ${repo.stargazers_count ?? 0}</span>
+            <span>⑂ ${repo.forks_count ?? 0}</span>
+            <span>${escapeHtml(formatDate(repo.updated_at))}</span>
+          </div>
+        </a>
+      `
+      )
+      .join("");
+  }
+
+  function openProjectModal(repoName) {
+    const project = DATA.projects.find((p) => p.repoName === repoName);
+    if (!project || !els.modal || !els.modalBody) return;
+    const meta = getMergedRepoMeta(project);
+
+    els.modalBody.innerHTML = `
+      <div class="modal-thumb">
+        <img src="${escapeHtml(project.thumbnail)}" alt="${escapeHtml(project.thumbnailAlt)}">
+      </div>
+      <div class="modal-badges">
+        <span class="project-status-badge static">${escapeHtml(project.status)}</span>
+        <span class="project-cat-badge static">${escapeHtml(project.category)}</span>
+      </div>
+      <h2 id="projectModalTitle">${escapeHtml(project.title)}</h2>
+      <p class="modal-repo-line">Repository: <code>${escapeHtml(project.repoName)}</code></p>
+      <p class="modal-desc">${escapeHtml(project.shortDescription)}</p>
+
+      <div class="modal-section">
+        <h4>Architecture & Implementation</h4>
+        <p>${escapeHtml(project.architectureNote)}</p>
+      </div>
+
+      <div class="modal-section">
+        <h4>Key Features</h4>
+        <ul class="project-features">
+          ${project.features.map((f) => `<li>${escapeHtml(f)}</li>`).join("")}
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <h4>Technologies Used</h4>
+        <div class="project-tech-list">
+          ${project.technologies.map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`).join("")}
+        </div>
+      </div>
+
+      <div class="project-meta-row">
+        <span><i class="fa-solid fa-code" aria-hidden="true"></i> Primary Language: ${escapeHtml(meta.language)}</span>
+        <span><i class="fa-regular fa-star" aria-hidden="true"></i> ${meta.stars} Stars</span>
+        <span><i class="fa-solid fa-code-fork" aria-hidden="true"></i> ${meta.forks} Forks</span>
+        <span><i class="fa-regular fa-clock" aria-hidden="true"></i> Updated ${escapeHtml(formatDate(meta.updatedAt))}</span>
+      </div>
+
+      <div class="modal-actions">
+        <a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          <span>Open GitHub Repository</span>
+        </a>
+        ${
+          project.liveUrl
+            ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                <span>Open Live Demo</span>
+              </a>`
+            : ""
+        }
+      </div>
+    `;
+
+    els.modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    els.modalClose?.focus();
+  }
+
+  function closeProjectModal() {
+    if (!els.modal || els.modal.hidden) return;
+    els.modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function initProjectControls() {
+    renderCategoryFilters();
+    renderProjects();
+
+    els.projectSearch?.addEventListener("input", (event) => {
+      state.searchQuery = event.target.value;
+      renderProjects();
+    });
+
+    els.githubRetryBtn?.addEventListener("click", () => loadGithubData(true));
+
+    els.allReposToggle?.addEventListener("click", () => {
+      if (!els.allReposDrawer) return;
+      const willOpen = els.allReposDrawer.hidden;
+      els.allReposDrawer.hidden = !willOpen;
+      els.allReposToggle.setAttribute("aria-expanded", String(willOpen));
+      els.allReposToggle.querySelector("span").textContent = willOpen
+        ? "Hide Live GitHub Repo Directory"
+        : "View All 10 Public GitHub Repositories";
+    });
+
+    els.modalClose?.addEventListener("click", closeProjectModal);
+    els.modal?.addEventListener("click", (event) => {
+      if (event.target === els.modal) closeProjectModal();
+    });
+  }
+
+  /* ---------------- Contact Form (Preserves Google Sheets Script) ---------------- */
+  function initContactForm() {
+    if (!els.contactForm) return;
+
+    els.contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!els.contactForm.checkValidity()) {
+        els.contactForm.reportValidity();
+        return;
+      }
+
+      if (els.contactSubmitBtn) {
+        els.contactSubmitBtn.disabled = true;
+        els.contactSubmitBtn.innerHTML =
+          '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> <span>Sending…</span>';
+      }
+      if (els.contactStatus) {
+        els.contactStatus.hidden = true;
+        els.contactStatus.className = "form-status";
+      }
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          body: new FormData(els.contactForm),
+          mode: "no-cors"
+        });
+        els.contactForm.reset();
+        if (els.contactStatus) {
+          els.contactStatus.hidden = false;
+          els.contactStatus.classList.add("is-success");
+          els.contactStatus.textContent =
+            "Message sent successfully. Thank you for reaching out!";
+        }
+      } catch {
+        if (els.contactStatus) {
+          els.contactStatus.hidden = false;
+          els.contactStatus.classList.add("is-error");
+          els.contactStatus.textContent =
+            "Could not send your message right now. Please try emailing directly.";
+        }
+      } finally {
+        if (els.contactSubmitBtn) {
+          els.contactSubmitBtn.disabled = false;
+          els.contactSubmitBtn.innerHTML =
+            '<i class="fa-regular fa-paper-plane" aria-hidden="true"></i> <span>Send Message</span>';
+        }
+      }
+    });
+  }
+
+  function init() {
+    cacheDom();
+    if (els.currentYear) {
+      els.currentYear.textContent = String(new Date().getFullYear());
+    }
+    initNavigation();
+    initTabs();
+    renderSkills();
+    initProjectControls();
+    initContactForm();
+    loadGithubData(false);
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();

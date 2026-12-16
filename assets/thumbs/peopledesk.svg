@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="orb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect x="24" y="24" width="126" height="312" rx="14" fill="#111827" stroke="#334155"/>
+  <circle cx="46" cy="48" r="10" fill="url(#orb)"/>
+  <rect x="64" y="42" width="66" height="12" rx="6" fill="#e2e8f0"/>
+  <rect x="38" y="82" width="98" height="22" rx="6" fill="#1e293b"/>
+  <rect x="38" y="114" width="98" height="26" rx="6" fill="#f43f5e" fill-opacity="0.22" stroke="#f43f5e" stroke-opacity="0.5"/>
+  <rect x="48" y="123" width="64" height="8" rx="4" fill="#fda4af"/>
+  <rect x="38" y="150" width="98" height="20" rx="6" fill="#1e293b"/>
+  <rect x="38" y="178" width="98" height="20" rx="6" fill="#1e293b"/>
+  <rect x="166" y="24" width="450" height="312" rx="14" fill="#111827" stroke="#334155"/>
+  <rect x="186" y="42" width="140" height="14" rx="5" fill="#f8fafc"/>
+  <rect x="516" y="38" width="80" height="22" rx="6" fill="#f43f5e"/>
+  <rect x="186" y="76" width="94" height="58" rx="10" fill="#1e293b" stroke="#334155"/>
+  <rect x="292" y="76" width="94" height="58" rx="10" fill="#1e293b" stroke="#334155"/>
+  <rect x="398" y="76" width="94" height="58" rx="10" fill="#1e293b" stroke="#334155"/>
+  <rect x="504" y="76" width="92" height="58" rx="10" fill="#1e293b" stroke="#334155"/>
+  <rect x="198" y="90" width="48" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="198" y="106" width="32" height="14" rx="4" fill="#38bdf8"/>
+  <rect x="304" y="90" width="48" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="304" y="106" width="32" height="14" rx="4" fill="#34d399"/>
+  <rect x="410" y="90" width="48" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="410" y="106" width="32" height="14" rx="4" fill="#fb7185"/>
+  <rect x="516" y="90" width="48" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="516" y="106" width="32" height="14" rx="4" fill="#a78bfa"/>
+  <rect x="186" y="150" width="410" height="72" rx="10" fill="#1e293b" stroke="#334155"/>
+  <path d="M206 204 L256 186 L306 194 L356 172 L406 180 L456 164 L506 174 L566 160" stroke="#14b8a6" stroke-width="3" stroke-linecap="round"/>
+  <rect x="186" y="236" width="410" height="84" rx="10" fill="#1e293b" stroke="#334155"/>
+  <rect x="202" y="252" width="378" height="10" rx="4" fill="#334155"/>
+  <rect x="202" y="274" width="340" height="10" rx="4" fill="#475569"/>
+  <rect x="202" y="294" width="310" height="10" rx="4" fill="#475569"/>
+  <rect x="442" y="38" width="64" height="22" rx="11" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.4"/>
+  <text x="474" y="53" fill="#7dd3fc" font-family="monospace" font-size="10" text-anchor="middle">REST API</text>
+</svg>
