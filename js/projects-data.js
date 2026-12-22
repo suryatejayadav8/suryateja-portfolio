@@ -9,6 +9,44 @@ window.PORTFOLIO_DATA = {
   githubUsername: "suryatejayadav8",
   projects: [
     {
+      repoName: "springboot-devops-cicd-automation",
+      title: "Student Management System – DevOps CI/CD Automation",
+      category: "DevOps & CI/CD",
+      categories: ["DevOps & CI/CD", "Full Stack", "Java", "Database"],
+      status: "Complete Project",
+      thumbnail: "assets/thumbs/student-management-devops.svg",
+      thumbnailAlt: "Student Management System DevOps CI/CD dashboard and monitoring preview",
+      shortDescription:
+        "Developed a Student Management System using Java and Spring Boot and implemented an end-to-end DevOps CI/CD pipeline using Jenkins, Docker, SonarQube, Prometheus, and Grafana.",
+      architectureNote:
+        "Layered Java 21 Spring Boot REST API backed by MySQL 8.4, modern React + Vite dashboard deployed on Vercel, automated 8-stage Jenkins CI/CD pipeline with SonarQube Quality Gate, and Prometheus + Grafana observability.",
+      technologies: [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Jenkins",
+        "Docker",
+        "SonarQube",
+        "Prometheus",
+        "Grafana",
+        "Git",
+        "GitHub"
+      ],
+      features: [
+        "Full Student CRUD REST API with validation, duplicate email protection, and MySQL 8.4 persistence",
+        "8-stage Jenkins CI/CD pipeline with JUnit 5 tests, SonarQube Quality Gate, and Docker builds",
+        "Live DevOps dashboard integrating Spring Boot Actuator, Jenkins, SonarQube, Prometheus, and Grafana"
+      ],
+      githubUrl: "https://github.com/suryatejayadav8/springboot-devops-cicd-automation",
+      liveUrl: "https://student-management-system-nine-lac.vercel.app",
+      fallbackMeta: {
+        language: "Java",
+        stars: 0,
+        forks: 0,
+        updatedAt: "2026-12-22T18:35:00Z"
+      }
+    },
+    {
       repoName: "HCL-Employee-Management-System",
       title: "PeopleDesk — Employee Management System",
       category: "Full Stack",
