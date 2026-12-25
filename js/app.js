@@ -49,6 +49,14 @@
     els.workflowBadge = document.getElementById("workflowBadge");
     els.workflowDetailTitle = document.getElementById("workflowDetailTitle");
     els.workflowDetailDesc = document.getElementById("workflowDetailDesc");
+    els.spotlightCarousel = document.getElementById("projectSpotlightCarousel");
+    els.spotlightViewport = document.getElementById("spotlightViewport");
+    els.spotlightTrack = document.getElementById("spotlightTrack");
+    els.spotlightTabs = document.getElementById("spotlightTabs");
+    els.spotlightPrev = document.getElementById("spotlightPrev");
+    els.spotlightNext = document.getElementById("spotlightNext");
+    els.spotlightStatusBadge = document.getElementById("spotlightStatusBadge");
+    els.spotlightProgressFill = document.getElementById("spotlightProgressFill");
   }
 
   function escapeHtml(value) {
@@ -590,6 +598,8 @@
       </div>
     `;
 
+    carouselState.isModalOpen = true;
+    updateSpotlightStatus();
     els.modal.hidden = false;
     document.body.style.overflow = "hidden";
     els.modalClose?.focus();
@@ -599,6 +609,9 @@
     if (!els.modal || els.modal.hidden) return;
     els.modal.hidden = true;
     document.body.style.overflow = "";
+    carouselState.isModalOpen = false;
+    carouselState.lastTick = performance.now();
+    updateSpotlightStatus();
   }
 
   function initProjectControls() {
@@ -908,6 +921,327 @@
     });
   }
 
+  /* ---------------- Featured Spotlight Auto-Playing Carousel ---------------- */
+  const SPOTLIGHT_INTERVAL_MS = 4500;
+  const SPOTLIGHT_TAB_LABELS = [
+    "Student Management",
+    "PeopleDesk EMS",
+    "Mental Math Game",
+    "DevOps CI/CD",
+    "RoadSense Mobile"
+  ];
+  const carouselState = {
+    activeIndex: 0,
+    slides: [],
+    elapsedMs: 0,
+    lastTick: 0,
+    rafId: null,
+    isHovered: false,
+    isFocused: false,
+    isModalOpen: false
+  };
+
+  function isCarouselPaused() {
+    return (
+      carouselState.isHovered ||
+      carouselState.isFocused ||
+      carouselState.isModalOpen ||
+      document.hidden ||
+      prefersReducedMotion()
+    );
+  }
+
+  function updateSpotlightStatus() {
+    if (!els.spotlightStatusBadge) return;
+    if (prefersReducedMotion()) {
+      els.spotlightStatusBadge.textContent = "Manual Mode";
+      els.spotlightStatusBadge.dataset.paused = "true";
+      return;
+    }
+    const paused = isCarouselPaused();
+    els.spotlightStatusBadge.textContent = paused ? "Paused" : "Auto-Playing";
+    els.spotlightStatusBadge.dataset.paused = paused ? "true" : "false";
+  }
+
+  function goToSpotlightSlide(targetIndex) {
+    const count = carouselState.slides.length;
+    if (!count || !els.spotlightTrack) return;
+
+    const normalized = ((targetIndex % count) + count) % count;
+    carouselState.activeIndex = normalized;
+    carouselState.elapsedMs = 0;
+    carouselState.lastTick = performance.now();
+
+    els.spotlightTrack.style.transform = `translate3d(-${normalized * 100}%, 0, 0)`;
+
+    Array.from(els.spotlightTrack.children).forEach((slideEl, idx) => {
+      const active = idx === normalized;
+      slideEl.classList.toggle("is-active", active);
+      slideEl.setAttribute("aria-hidden", String(!active));
+    });
+
+    if (els.spotlightTabs) {
+      Array.from(els.spotlightTabs.children).forEach((tabEl, idx) => {
+        const active = idx === normalized;
+        tabEl.classList.toggle("is-active", active);
+        tabEl.setAttribute("aria-selected", String(active));
+      });
+    }
+
+    if (els.spotlightProgressFill) {
+      els.spotlightProgressFill.style.transform = "scaleX(0)";
+    }
+  }
+
+  function stopSpotlightAutoplay() {
+    if (carouselState.rafId !== null) {
+      cancelAnimationFrame(carouselState.rafId);
+      carouselState.rafId = null;
+    }
+  }
+
+  function tickSpotlight(now) {
+    if (carouselState.rafId === null) return;
+    if (!carouselState.lastTick) carouselState.lastTick = now;
+
+    const delta = Math.max(0, Math.min(now - carouselState.lastTick, 120));
+    carouselState.lastTick = now;
+
+    if (!isCarouselPaused()) {
+      carouselState.elapsedMs += delta;
+      const ratio = Math.min(carouselState.elapsedMs / SPOTLIGHT_INTERVAL_MS, 1);
+      if (els.spotlightProgressFill) {
+        els.spotlightProgressFill.style.transform = `scaleX(${ratio})`;
+      }
+      if (carouselState.elapsedMs >= SPOTLIGHT_INTERVAL_MS) {
+        goToSpotlightSlide(carouselState.activeIndex + 1);
+      }
+    }
+
+    carouselState.rafId = requestAnimationFrame(tickSpotlight);
+  }
+
+  function startSpotlightAutoplay() {
+    if (prefersReducedMotion() || carouselState.slides.length < 2) {
+      updateSpotlightStatus();
+      return;
+    }
+    if (carouselState.rafId !== null) return;
+    carouselState.lastTick = performance.now();
+    updateSpotlightStatus();
+    carouselState.rafId = requestAnimationFrame(tickSpotlight);
+  }
+
+  function initSpotlightCarousel() {
+    if (!els.spotlightCarousel || !els.spotlightTrack || !els.spotlightTabs) return;
+    const featured = DATA.projects.slice(0, 5);
+    if (!featured.length) return;
+    carouselState.slides = featured;
+
+    els.spotlightTrack.innerHTML = featured
+      .map((project, idx) => {
+        const techs = project.technologies.slice(0, 5);
+        const slideNumber = String(idx + 1).padStart(2, "0");
+        const totalCount = String(featured.length).padStart(2, "0");
+
+        return `
+          <article class="spotlight-slide ${idx === 0 ? "is-active" : ""}" aria-hidden="${idx !== 0}">
+            <div class="spotlight-media">
+              <img
+                src="${escapeHtml(project.thumbnail)}"
+                alt="${escapeHtml(project.thumbnailAlt)}"
+                width="1024"
+                height="576"
+              >
+              <span class="project-status-badge">${escapeHtml(project.status)}</span>
+              <span class="project-cat-badge">${escapeHtml(project.category)}</span>
+            </div>
+
+            <div class="spotlight-body">
+              <div class="spotlight-meta-top">
+                <span class="spotlight-counter">Case Study ${slideNumber} / ${totalCount}</span>
+                <code class="project-repo-slug">${escapeHtml(project.repoName)}</code>
+              </div>
+
+              <h3>${escapeHtml(project.title)}</h3>
+              <p class="spotlight-desc">${escapeHtml(project.shortDescription)}</p>
+
+              <div class="project-tech-list">
+                ${techs.map((tech) => `<span class="tech-tag">${escapeHtml(tech)}</span>`).join("")}
+              </div>
+
+              <div class="spotlight-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-spotlight-detail="${escapeHtml(project.repoName)}">
+                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                  <span>View Project</span>
+                </button>
+                <a
+                  href="${escapeHtml(project.githubUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline btn-sm"
+                >
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+                ${
+                  project.liveUrl
+                    ? `<a
+                        href="${escapeHtml(project.liveUrl)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-ghost btn-sm"
+                      >
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        <span>Live Demo</span>
+                      </a>`
+                    : ""
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    els.spotlightTabs.innerHTML = featured
+      .map((project, idx) => {
+        const label = SPOTLIGHT_TAB_LABELS[idx] || project.title;
+        return `
+          <button
+            type="button"
+            role="tab"
+            class="spotlight-tab ${idx === 0 ? "is-active" : ""}"
+            aria-selected="${idx === 0}"
+            data-spotlight-index="${idx}"
+          >
+            <span class="spotlight-tab-num">${String(idx + 1).padStart(2, "0")}</span>
+            <span>${escapeHtml(label)}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    els.spotlightTrack.querySelectorAll("[data-spotlight-detail]").forEach((btn) => {
+      btn.addEventListener("click", () => openProjectModal(btn.dataset.spotlightDetail));
+    });
+
+    els.spotlightTabs.querySelectorAll("[data-spotlight-index]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        goToSpotlightSlide(Number(tab.dataset.spotlightIndex));
+      });
+    });
+
+    els.spotlightPrev?.addEventListener("click", () => {
+      goToSpotlightSlide(carouselState.activeIndex - 1);
+    });
+
+    els.spotlightNext?.addEventListener("click", () => {
+      goToSpotlightSlide(carouselState.activeIndex + 1);
+    });
+
+    els.spotlightCarousel.addEventListener("mouseenter", () => {
+      carouselState.isHovered = true;
+      updateSpotlightStatus();
+    });
+
+    els.spotlightCarousel.addEventListener("mouseleave", () => {
+      carouselState.isHovered = false;
+      carouselState.lastTick = performance.now();
+      updateSpotlightStatus();
+    });
+
+    els.spotlightCarousel.addEventListener("focusin", () => {
+      carouselState.isFocused = true;
+      updateSpotlightStatus();
+    });
+
+    els.spotlightCarousel.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && els.spotlightCarousel.contains(event.relatedTarget)) return;
+      carouselState.isFocused = false;
+      carouselState.lastTick = performance.now();
+      updateSpotlightStatus();
+    });
+
+    els.spotlightCarousel.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goToSpotlightSlide(carouselState.activeIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goToSpotlightSlide(carouselState.activeIndex + 1);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        goToSpotlightSlide(0);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        goToSpotlightSlide(carouselState.slides.length - 1);
+      }
+    });
+
+    // Touch swipe gesture support for mobile/tablet
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isTouchTracking = false;
+
+    const handleSwipeEnd = (endX, endY) => {
+      if (!isTouchTracking) return;
+      isTouchTracking = false;
+      const dx = endX - touchStartX;
+      const dy = endY - touchStartY;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+        goToSpotlightSlide(dx < 0 ? carouselState.activeIndex + 1 : carouselState.activeIndex - 1);
+      }
+    };
+
+    if (els.spotlightViewport) {
+      els.spotlightViewport.addEventListener(
+        "touchstart",
+        (event) => {
+          if (!event.touches.length) return;
+          touchStartX = event.touches[0].clientX;
+          touchStartY = event.touches[0].clientY;
+          isTouchTracking = true;
+        },
+        { passive: true }
+      );
+
+      els.spotlightViewport.addEventListener(
+        "touchend",
+        (event) => {
+          if (!event.changedTouches.length) return;
+          handleSwipeEnd(event.changedTouches[0].clientX, event.changedTouches[0].clientY);
+        },
+        { passive: true }
+      );
+
+      // Pointer drag/swipe fallback for mouse/pen/emulated touch devices
+      els.spotlightViewport.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "touch") return;
+        if (event.target.closest("a, button")) return;
+        touchStartX = event.clientX;
+        touchStartY = event.clientY;
+        isTouchTracking = true;
+      });
+
+      els.spotlightViewport.addEventListener("pointerup", (event) => {
+        if (event.pointerType === "touch") return;
+        handleSwipeEnd(event.clientX, event.clientY);
+      });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        carouselState.lastTick = performance.now();
+      }
+      updateSpotlightStatus();
+    });
+
+    goToSpotlightSlide(0);
+    stopSpotlightAutoplay();
+    startSpotlightAutoplay();
+  }
+
   function init() {
     cacheDom();
     if (els.currentYear) {
@@ -918,6 +1252,7 @@
     initTabs();
     initWorkflow();
     renderSkills();
+    initSpotlightCarousel();
     initProjectControls();
     initContactForm();
     loadGithubData(false);

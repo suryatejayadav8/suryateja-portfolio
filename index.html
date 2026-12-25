@@ -12,7 +12,7 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
-  <link rel="stylesheet" href="./style.css?v=20261225-4">
+  <link rel="stylesheet" href="./style.css?v=20261225-5">
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to main content</a>
@@ -371,6 +371,42 @@
           <button type="button" id="githubRetryBtn" class="btn btn-outline btn-xs" hidden>Retry Sync</button>
         </div>
 
+        <!-- Featured Spotlight Carousel -->
+        <div
+          id="projectSpotlightCarousel"
+          class="spotlight-carousel reveal-item"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Featured Projects Spotlight Slider"
+          tabindex="0"
+        >
+          <div class="spotlight-topbar">
+            <div class="spotlight-heading-group">
+              <span class="spotlight-kicker">Spotlight Showcase</span>
+              <span id="spotlightStatusBadge" class="spotlight-status">Auto-Playing</span>
+            </div>
+            <div class="spotlight-arrows" aria-label="Slider controls">
+              <button type="button" id="spotlightPrev" class="spotlight-nav-btn" aria-label="Previous project slide">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              </button>
+              <button type="button" id="spotlightNext" class="spotlight-nav-btn" aria-label="Next project slide">
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="spotlightViewport" class="spotlight-viewport">
+            <div id="spotlightTrack" class="spotlight-track"></div>
+          </div>
+
+          <div class="spotlight-footer">
+            <div id="spotlightTabs" class="spotlight-tabs" role="tablist" aria-label="Select featured project slide"></div>
+            <div class="spotlight-progress-track" aria-hidden="true">
+              <div id="spotlightProgressFill" class="spotlight-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="projects-toolbar">
           <div id="categoryFilters" class="category-filters" role="group" aria-label="Filter projects by category"></div>
 
@@ -616,6 +652,6 @@
   </div>
 
   <script src="./js/projects-data.js?v=20261225-1"></script>
-  <script src="./js/app.js?v=20261225-4"></script>
+  <script src="./js/app.js?v=20261225-5"></script>
 </body>
 </html>
