@@ -45,6 +45,10 @@
     els.contactStatus = document.getElementById("contactStatus");
     els.contactSubmitBtn = document.getElementById("contactSubmitBtn");
     els.currentYear = document.getElementById("currentYear");
+    els.workflowNodes = Array.from(document.querySelectorAll(".workflow-node"));
+    els.workflowBadge = document.getElementById("workflowBadge");
+    els.workflowDetailTitle = document.getElementById("workflowDetailTitle");
+    els.workflowDetailDesc = document.getElementById("workflowDetailDesc");
   }
 
   function escapeHtml(value) {
@@ -814,6 +818,29 @@
     });
   }
 
+  /* ---------------- Engineering Workflow Interactive Stages ---------------- */
+  function initWorkflow() {
+    if (!els.workflowNodes || !els.workflowNodes.length) return;
+    els.workflowNodes.forEach((node) => {
+      node.addEventListener("click", () => {
+        els.workflowNodes.forEach((n) => {
+          const active = n === node;
+          n.classList.toggle("is-active", active);
+          n.setAttribute("aria-selected", String(active));
+        });
+        if (els.workflowBadge && node.dataset.stage) {
+          els.workflowBadge.textContent = node.dataset.stage;
+        }
+        if (els.workflowDetailTitle && node.dataset.title) {
+          els.workflowDetailTitle.textContent = node.dataset.title;
+        }
+        if (els.workflowDetailDesc && node.dataset.desc) {
+          els.workflowDetailDesc.textContent = node.dataset.desc;
+        }
+      });
+    });
+  }
+
   function init() {
     cacheDom();
     if (els.currentYear) {
@@ -821,6 +848,7 @@
     }
     initNavigation();
     initTabs();
+    initWorkflow();
     renderSkills();
     initProjectControls();
     initContactForm();

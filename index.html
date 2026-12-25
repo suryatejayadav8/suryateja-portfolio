@@ -12,7 +12,7 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
-  <link rel="stylesheet" href="./style.css?v=20261225-2">
+  <link rel="stylesheet" href="./style.css?v=20261225-3">
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to main content</a>
@@ -37,7 +37,7 @@
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#portfolio" class="nav-link">Projects</a></li>
-        <li><a href="#services" class="nav-link">Focus Areas</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
         <li class="nav-cta-item">
           <a href="https://github.com/suryatejayadav8" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
@@ -74,15 +74,15 @@
         <div class="hero-actions">
           <a href="#portfolio" class="btn btn-primary">
             <i class="fa-solid fa-folder-tree" aria-hidden="true"></i>
-            <span>Explore Projects</span>
+            <span>View Projects</span>
           </a>
-          <a href="https://github.com/suryatejayadav8" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-            <i class="fa-brands fa-github" aria-hidden="true"></i>
-            <span>GitHub Profile</span>
-          </a>
-          <a href="#contact" class="btn btn-ghost">
+          <a href="#contact" class="btn btn-outline">
             <i class="fa-regular fa-envelope" aria-hidden="true"></i>
             <span>Contact Me</span>
+          </a>
+          <a href="https://github.com/suryatejayadav8" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            <span>GitHub Profile</span>
           </a>
         </div>
 
@@ -116,7 +116,7 @@
 
   <main>
     <!-- ==================== ABOUT ME ==================== -->
-    <section id="about" class="section section-alt">
+    <section id="about" class="section">
       <div class="container about-grid">
         <div class="about-media">
           <div class="about-photo-frame">
@@ -125,7 +125,7 @@
         </div>
 
         <div class="about-body">
-          <span class="section-kicker">About Me</span>
+          <span class="section-kicker">01 · About Me</span>
           <h2 class="section-title">Building practical software from backend APIs to automated deployments</h2>
           <p class="about-text">
             I am <strong>Surya Teja</strong>, a B.Tech Computer Science Engineering student at Narsimha Reddy Engineering College, Hyderabad (2023 – 2027). Across my GitHub projects, I focus on combining clean Java backend architecture (Spring Boot, Spring MVC, JDBC, MySQL) with modern web frontends, Python/Django utilities, and DevOps delivery practices using Git, Jenkins, Docker, and Kubernetes.
@@ -191,10 +191,10 @@
     </section>
 
     <!-- ==================== SKILLS ==================== -->
-    <section id="skills" class="section">
+    <section id="skills" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Technical Stack</span>
+          <span class="section-kicker">02 · Technical Stack</span>
           <h2 class="section-title">Skills Evidenced by My Repositories</h2>
           <p class="section-lead">
             Every technology listed below comes directly from the source code, build configurations, and deployment files in my public GitHub projects.
@@ -205,11 +205,139 @@
       </div>
     </section>
 
+    <!-- ==================== ENGINEERING WORKFLOW & CAPABILITIES ==================== -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 · Engineering Workflow</span>
+          <h2 class="section-title">End-to-End Delivery &amp; Core Focus</h2>
+          <p class="section-lead">
+            How my full-stack Java, Python, and DevOps projects move from schema and API design through automated CI/CD checks to live deployment.
+          </p>
+        </div>
+
+        <div class="workflow-board" aria-label="End-to-end engineering workflow">
+          <div class="workflow-detail-card" id="workflowDetailCard" aria-live="polite">
+            <div class="workflow-detail-meta">
+              <span class="workflow-badge" id="workflowBadge">Stage 04</span>
+              <strong id="workflowDetailTitle">CI/CD &amp; Containerization</strong>
+            </div>
+            <p id="workflowDetailDesc">
+              Automate Maven compilation, JUnit 5 tests, and SonarQube quality checks with declarative Jenkinsfiles, then package Spring Boot services into Docker containers and Kubernetes manifests.
+            </p>
+          </div>
+
+          <div class="workflow-track" role="tablist" aria-label="Workflow stages">
+            <button
+              type="button"
+              role="tab"
+              class="workflow-node"
+              aria-selected="false"
+              data-stage="Stage 01"
+              data-title="API &amp; Schema Design"
+              data-desc="Design layered Controller-Service-Repository REST APIs in Java 17/21, Spring Boot 3, and Spring MVC 6 with Bean Validation, GlobalExceptionHandler, and MySQL / SQLite schemas."
+            >
+              <span class="workflow-step">01</span>
+              <strong>API &amp; Data</strong>
+              <span>Spring Boot · MySQL</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="workflow-node"
+              aria-selected="false"
+              data-stage="Stage 02"
+              data-title="Responsive Frontend UI"
+              data-desc="Build interactive dashboards and client views using React 18, Vite, React Router, Fetch API, JSP/JSTL, Django templates, and Chart.js."
+            >
+              <span class="workflow-step">02</span>
+              <strong>Frontend UI</strong>
+              <span>React 18 · JS · HTML5</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="workflow-node"
+              aria-selected="false"
+              data-stage="Stage 03"
+              data-title="Build &amp; Quality Gates"
+              data-desc="Verify business logic and build lifecycles with Apache Maven, JUnit 5 unit test suites, and SonarQube static code quality analysis."
+            >
+              <span class="workflow-step">03</span>
+              <strong>Build &amp; QA</strong>
+              <span>Maven · JUnit 5 · Sonar</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="workflow-node is-active"
+              aria-selected="true"
+              data-stage="Stage 04"
+              data-title="CI/CD &amp; Containerization"
+              data-desc="Automate Maven compilation, JUnit 5 tests, and SonarQube quality checks with declarative Jenkinsfiles, then package Spring Boot services into Docker containers and Kubernetes manifests."
+            >
+              <span class="workflow-step">04</span>
+              <strong>CI/CD &amp; Docker</strong>
+              <span>Jenkins · Docker · K8s</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="workflow-node"
+              aria-selected="false"
+              data-stage="Stage 05"
+              data-title="Observability &amp; Hosting"
+              data-desc="Monitor health endpoints and metrics using Spring Boot Actuator, Prometheus, and Grafana, and deploy web frontends and APIs via Vercel, Render, and AWS fundamentals."
+            >
+              <span class="workflow-step">05</span>
+              <strong>Deploy &amp; Monitor</strong>
+              <span>Prometheus · Vercel</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <i class="fa-solid fa-cubes"></i>
+            </div>
+            <h3>Full-Stack Java Development</h3>
+            <p>
+              Build REST APIs and MVC web applications with Java 17, Spring Boot 3, Spring MVC 6, Spring Data JPA, Hibernate, and MySQL connected to React or vanilla JS frontends.
+            </p>
+            <a href="#portfolio" class="service-link">View Full-Stack Projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <i class="fa-brands fa-docker"></i>
+            </div>
+            <h3>DevOps &amp; CI/CD Automation</h3>
+            <p>
+              Automate Maven builds and JUnit tests with Jenkins pipelines, package services in Docker containers, configure Kubernetes deployments, and work with AWS cloud fundamentals.
+            </p>
+            <a href="#portfolio" class="service-link">View DevOps Projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <i class="fa-brands fa-python"></i>
+            </div>
+            <h3>Python &amp; Web Applications</h3>
+            <p>
+              Develop Django and Flask web apps, OpenCV image-processing workflows, Pandas CSV data analysis scripts, and automated Python CLI utilities.
+            </p>
+            <a href="#portfolio" class="service-link">View Python Projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== PROJECTS / PORTFOLIO ==================== -->
     <section id="portfolio" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">GitHub Showcase</span>
+          <span class="section-kicker">04 · Case Studies &amp; Projects</span>
           <h2 class="section-title">Featured Projects</h2>
           <p class="section-lead">
             Real repositories inspected from <a href="https://github.com/suryatejayadav8" target="_blank" rel="noopener noreferrer">@suryatejayadav8</a>, organized by engineering domain with live GitHub API metadata.
@@ -255,50 +383,50 @@
       </div>
     </section>
 
-    <!-- ==================== FOCUS AREAS / SERVICES ==================== -->
-    <section id="services" class="section">
+    <!-- ==================== EDUCATION & MILESTONES ==================== -->
+    <section id="education" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">What I Build</span>
-          <h2 class="section-title">Core Engineering Focus</h2>
+          <span class="section-kicker">05 · Education &amp; Milestones</span>
+          <h2 class="section-title">Academic Foundation &amp; Key Builds</h2>
           <p class="section-lead">
-            Practical capabilities demonstrated across full-stack, backend, Python, and CI/CD workflows.
+            Combining Computer Science Engineering coursework with hands-on Java full-stack, Python, and DevOps delivery projects.
           </p>
         </div>
 
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <i class="fa-solid fa-cubes"></i>
-            </div>
-            <h3>Full-Stack Java Development</h3>
-            <p>
-              Build REST APIs and MVC web applications with Java 17, Spring Boot 3, Spring MVC 6, Spring Data JPA, Hibernate, and MySQL connected to React or vanilla JS frontends.
+        <div class="education-grid">
+          <article class="education-card education-primary">
+            <span class="edu-period">2023 – 2027</span>
+            <h3>B.Tech – Computer Science Engineering</h3>
+            <p class="edu-institution">Narsimha Reddy Engineering College, Hyderabad</p>
+            <p class="edu-status">
+              Undergraduate Fresher actively building full-stack and DevOps portfolio projects across Java Spring Boot, React, MySQL, Jenkins, Docker, Kubernetes, and Python/Django.
             </p>
-            <a href="#portfolio" class="service-link">View Full-Stack Projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <i class="fa-brands fa-docker"></i>
-            </div>
-            <h3>DevOps &amp; CI/CD Automation</h3>
-            <p>
-              Automate Maven builds and JUnit tests with Jenkins pipelines, package services in Docker containers, configure Kubernetes deployments, and work with AWS cloud fundamentals.
-            </p>
-            <a href="#portfolio" class="service-link">View DevOps Projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <i class="fa-brands fa-python"></i>
-            </div>
-            <h3>Python &amp; Web Applications</h3>
-            <p>
-              Develop Django and Flask web apps, OpenCV image-processing workflows, Pandas CSV data analysis scripts, and automated Python CLI utilities.
-            </p>
-            <a href="#portfolio" class="service-link">View Python Projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </article>
+          <div class="milestone-timeline" aria-label="Verified project milestones">
+            <article class="milestone-item">
+              <span class="milestone-index">01</span>
+              <div>
+                <h4>Student Management System – DevOps CI/CD Automation</h4>
+                <p>Spring Boot REST API + MySQL 8.4 + React Vite dashboard automated with an 8-stage Jenkins, SonarQube, Docker, Prometheus &amp; Grafana workflow.</p>
+              </div>
+            </article>
+            <article class="milestone-item">
+              <span class="milestone-index">02</span>
+              <div>
+                <h4>PeopleDesk — Employee Management System</h4>
+                <p>Spring Boot 3.4.5 REST API + MySQL + Fetch API admin dashboard with analytics, CSV import/export, Jenkinsfile, and Dockerfile.</p>
+              </div>
+            </article>
+            <article class="milestone-item">
+              <span class="milestone-index">03</span>
+              <div>
+                <h4>Mental Math Game &amp; Kubernetes CI/CD Microservice</h4>
+                <p>React 18 + Vite web app live on Vercel backed by Spring Boot &amp; Java Swing GUI, alongside containerized Spring Boot Kubernetes deployment manifests.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -307,7 +435,7 @@
     <section id="contact" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Get In Touch</span>
+          <span class="section-kicker">06 · Get In Touch</span>
           <h2 class="section-title">Let's <span>Collaborate</span></h2>
           <p class="section-lead">
             Open to entry-level Software Developer, Java Full-Stack, and DevOps opportunities or project collaborations.
@@ -441,6 +569,7 @@
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#portfolio">Projects</a>
+        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -459,6 +588,6 @@
   </div>
 
   <script src="./js/projects-data.js?v=20261225-1"></script>
-  <script src="./js/app.js?v=20261217-6"></script>
+  <script src="./js/app.js?v=20261225-3"></script>
 </body>
 </html>

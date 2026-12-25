@@ -77,7 +77,8 @@ Every technology below is backed directly by source code, build files, and deplo
 
 ## ✨ Portfolio Features
 
-- **Minimal Three-Color UI Theme:** Built using Forest Green (`#2D493B`), Warm Cream (`#F3EADB`), and Coral Orange (`#FF7F50`) with high-contrast typography (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`) while preserving original project preview colors.
+- **ZeBeyond-Inspired Three-Color Platform UI:** Architectural dark Forest Green (`#2D493B`) and Warm Cream (`#F3EADB`) alternating sections with Coral Orange (`#FF7F50`) accents, pill navigation (`Home`, `About`, `Skills`, `Projects`, `Education`, `Contact`), and crisp typography (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`) while preserving original project preview colors.
+- **Interactive Engineering Workflow & Education Timeline:** 5-stage interactive delivery workflow (`API & Data` → `Frontend UI` → `Build & QA` → `CI/CD & Docker` → `Deploy & Monitor`) and a dedicated Education & Milestones section.
 - **Live GitHub REST API Sync:** Fetches live public repository counts, stars, forks, primary languages, and timestamps from `api.github.com/users/suryatejayadav8` with 15-minute `sessionStorage` caching and an expandable repository directory.
 - **Interactive Filtering & Details Modal:** Category filter chips, real-time search across project titles/technologies/features, About section tabs, and an accessible Project Details modal.
 - **Google Apps Script Collaboration Form:** Validated collaboration form with anti-spam honeypot field connected to Google Drive spreadsheet logging (`google-apps-script/Code.gs`).
