@@ -97,7 +97,16 @@
     els.navToggle?.addEventListener("click", openNav);
     els.navClose?.addEventListener("click", closeNav);
     els.navLinks.forEach((link) => {
-      link.addEventListener("click", closeNav);
+      link.addEventListener("click", () => {
+        closeNav();
+        const href = link.getAttribute("href");
+        if (href && href.startsWith("#") && href.length > 1) {
+          const targetSection = document.querySelector(href);
+          if (targetSection) {
+            registerRevealTargets(targetSection, true);
+          }
+        }
+      });
     });
 
     document.addEventListener("keydown", (event) => {
