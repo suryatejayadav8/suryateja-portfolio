@@ -142,8 +142,8 @@
     if (!els.skillsGrid) return;
     els.skillsGrid.innerHTML = DATA.skills
       .map(
-        (group) => `
-        <article class="skill-group-card">
+        (group, idx) => `
+        <article class="skill-group-card reveal-item" style="--reveal-delay: ${(idx % 3) * 160}ms;">
           <div class="skill-group-header">
             <span class="skill-group-icon" aria-hidden="true"><i class="${escapeHtml(group.icon)}"></i></span>
             <h3>${escapeHtml(group.group)}</h3>
@@ -164,6 +164,7 @@
       `
       )
       .join("");
+    registerRevealTargets(els.skillsGrid, false);
   }
 
   /* ---------------- GitHub REST API ---------------- */
@@ -317,7 +318,7 @@
       btn.addEventListener("click", () => {
         state.activeCategory = btn.dataset.category;
         renderCategoryFilters();
-        renderProjects();
+        renderProjects(true);
       });
     });
   }
@@ -366,7 +367,7 @@
     };
   }
 
-  function renderProjects() {
+  function renderProjects(immediateReveal = false) {
     if (!els.projectsGrid) return;
     const filtered = getFilteredProjects();
 
@@ -396,13 +397,14 @@
     }
 
     els.projectsGrid.innerHTML = filtered
-      .map((project) => {
+      .map((project, idx) => {
         const meta = getMergedRepoMeta(project);
         const topTechs = project.technologies.slice(0, 6);
         const extraTechCount = project.technologies.length - topTechs.length;
+        const delayMs = (idx % 3) * 170;
 
         return `
-          <article class="project-card">
+          <article class="project-card reveal-item" style="--reveal-delay: ${delayMs}ms;">
             <div class="project-thumb-wrap">
               <img
                 src="${escapeHtml(project.thumbnail)}"
@@ -490,6 +492,8 @@
         openProjectModal(btn.dataset.projectDetail);
       });
     });
+
+    registerRevealTargets(els.projectsGrid, immediateReveal);
   }
 
   function renderAllReposList() {
@@ -524,6 +528,7 @@
       `
       )
       .join("");
+    registerRevealTargets(els.skillsGrid, false);
   }
 
   function openProjectModal(repoName) {
@@ -602,7 +607,7 @@
 
     els.projectSearch?.addEventListener("input", (event) => {
       state.searchQuery = event.target.value;
-      renderProjects();
+      renderProjects(true);
     });
 
     els.githubRetryBtn?.addEventListener("click", () => loadGithubData(true));
@@ -819,6 +824,68 @@
   }
 
   /* ---------------- Engineering Workflow Interactive Stages ---------------- */
+  let revealObserver = null;
+  const prefersReducedMotion = () =>
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function registerRevealTargets(root = document, immediate = false) {
+    const items = Array.from(root.querySelectorAll(".reveal-item"));
+    if (!items.length) return;
+
+    if (immediate || !revealObserver) {
+      items.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    items.forEach((el) => {
+      if (!el.classList.contains("is-visible")) {
+        revealObserver.observe(el);
+      }
+    });
+  }
+
+  function prepareSvgDrawIcons() {
+    const shapes = document.querySelectorAll(
+      ".svg-draw-icon path, .svg-draw-icon rect, .svg-draw-icon circle, .svg-draw-icon line, .svg-draw-icon polyline, .svg-draw-icon polygon"
+    );
+    shapes.forEach((shape) => {
+      let length = 120;
+      try {
+        if (typeof shape.getTotalLength === "function") {
+          length = Math.ceil(shape.getTotalLength());
+        }
+      } catch {
+        length = 120;
+      }
+      shape.style.setProperty("--stroke-len", String(Math.max(length, 16)));
+    });
+  }
+
+  function initScrollAnimations() {
+    prepareSvgDrawIcons();
+
+    if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+      registerRevealTargets(document, true);
+      return;
+    }
+
+    document.documentElement.classList.add("js-anim-ready");
+
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -16px 0px", threshold: 0.04 }
+    );
+
+    registerRevealTargets(document, false);
+  }
+
   function initWorkflow() {
     if (!els.workflowNodes || !els.workflowNodes.length) return;
     els.workflowNodes.forEach((node) => {
@@ -846,6 +913,7 @@
     if (els.currentYear) {
       els.currentYear.textContent = String(new Date().getFullYear());
     }
+    initScrollAnimations();
     initNavigation();
     initTabs();
     initWorkflow();

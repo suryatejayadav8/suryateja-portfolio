@@ -12,7 +12,7 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
-  <link rel="stylesheet" href="./style.css?v=20261225-3">
+  <link rel="stylesheet" href="./style.css?v=20261225-4">
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to main content</a>
@@ -62,9 +62,9 @@
           <span>B.Tech CSE · Hyderabad, India</span>
         </div>
 
-        <h1 class="hero-title">
-          Hi, I'm <span>Surya Teja</span><br>
-          Java Full-Stack &amp; DevOps Developer
+        <h1 class="hero-title is-visible">
+          Hi, I'm <span class="text-reveal text-reveal-delay-1">Surya Teja</span><br>
+          <span class="text-reveal text-reveal-delay-2">Java Full-Stack &amp; DevOps</span> Developer
         </h1>
 
         <p class="hero-subtitle">
@@ -87,15 +87,15 @@
         </div>
 
         <div class="hero-stats" aria-label="GitHub Portfolio Summary">
-          <div class="hero-stat">
+          <div class="hero-stat reveal-item" style="--reveal-delay: 0ms;">
             <strong id="heroRepoCount">10 Public Repos</strong>
             <span>On GitHub</span>
           </div>
-          <div class="hero-stat">
+          <div class="hero-stat reveal-item" style="--reveal-delay: 160ms;">
             <strong>Java · Python · JS</strong>
             <span>Core Languages</span>
           </div>
-          <div class="hero-stat">
+          <div class="hero-stat reveal-item" style="--reveal-delay: 320ms;">
             <strong>Spring Boot &amp; Docker</strong>
             <span>Primary Stack</span>
           </div>
@@ -126,7 +126,7 @@
 
         <div class="about-body">
           <span class="section-kicker">01 · About Me</span>
-          <h2 class="section-title">Building practical software from backend APIs to automated deployments</h2>
+          <h2 class="section-title reveal-item">Building practical software from <span class="text-reveal text-reveal-delay-1">backend APIs</span> to <span class="text-reveal text-reveal-delay-2">automated deployments</span></h2>
           <p class="about-text">
             I am <strong>Surya Teja</strong>, a B.Tech Computer Science Engineering student at Narsimha Reddy Engineering College, Hyderabad (2023 – 2027). Across my GitHub projects, I focus on combining clean Java backend architecture (Spring Boot, Spring MVC, JDBC, MySQL) with modern web frontends, Python/Django utilities, and DevOps delivery practices using Git, Jenkins, Docker, and Kubernetes.
           </p>
@@ -193,9 +193,9 @@
     <!-- ==================== SKILLS ==================== -->
     <section id="skills" class="section section-alt">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-item">
           <span class="section-kicker">02 · Technical Stack</span>
-          <h2 class="section-title">Skills Evidenced by My Repositories</h2>
+          <h2 class="section-title">Skills Evidenced by My <span class="text-reveal text-reveal-delay-1">Repositories</span></h2>
           <p class="section-lead">
             Every technology listed below comes directly from the source code, build configurations, and deployment files in my public GitHub projects.
           </p>
@@ -208,9 +208,9 @@
     <!-- ==================== ENGINEERING WORKFLOW & CAPABILITIES ==================== -->
     <section id="services" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-item">
           <span class="section-kicker">03 · Engineering Workflow</span>
-          <h2 class="section-title">End-to-End Delivery &amp; Core Focus</h2>
+          <h2 class="section-title"><span class="text-reveal text-reveal-delay-1">End-to-End Delivery</span> &amp; Core Focus</h2>
           <p class="section-lead">
             How my full-stack Java, Python, and DevOps projects move from schema and API design through automated CI/CD checks to live deployment.
           </p>
@@ -231,7 +231,8 @@
             <button
               type="button"
               role="tab"
-              class="workflow-node"
+              class="workflow-node reveal-item"
+              style="--reveal-delay: 0ms;"
               aria-selected="false"
               data-stage="Stage 01"
               data-title="API &amp; Schema Design"
@@ -244,7 +245,8 @@
             <button
               type="button"
               role="tab"
-              class="workflow-node"
+              class="workflow-node reveal-item"
+              style="--reveal-delay: 150ms;"
               aria-selected="false"
               data-stage="Stage 02"
               data-title="Responsive Frontend UI"
@@ -257,7 +259,8 @@
             <button
               type="button"
               role="tab"
-              class="workflow-node"
+              class="workflow-node reveal-item"
+              style="--reveal-delay: 300ms;"
               aria-selected="false"
               data-stage="Stage 03"
               data-title="Build &amp; Quality Gates"
@@ -270,7 +273,8 @@
             <button
               type="button"
               role="tab"
-              class="workflow-node is-active"
+              class="workflow-node reveal-item is-active"
+              style="--reveal-delay: 450ms;"
               aria-selected="true"
               data-stage="Stage 04"
               data-title="CI/CD &amp; Containerization"
@@ -283,7 +287,8 @@
             <button
               type="button"
               role="tab"
-              class="workflow-node"
+              class="workflow-node reveal-item"
+              style="--reveal-delay: 600ms;"
               aria-selected="false"
               data-stage="Stage 05"
               data-title="Observability &amp; Hosting"
@@ -297,9 +302,13 @@
         </div>
 
         <div class="services-grid">
-          <article class="service-card">
+          <article class="service-card reveal-item" style="--reveal-delay: 0ms;">
             <div class="service-icon" aria-hidden="true">
-              <i class="fa-solid fa-cubes"></i>
+              <svg class="svg-draw-icon" viewBox="0 0 32 32" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon class="stroke-primary" points="16,4 27,10 16,16 5,10"/>
+                <polyline class="stroke-primary" points="5,16 16,22 27,16"/>
+                <polyline class="stroke-accent" points="5,22 16,28 27,22"/>
+              </svg>
             </div>
             <h3>Full-Stack Java Development</h3>
             <p>
@@ -308,9 +317,14 @@
             <a href="#portfolio" class="service-link">View Full-Stack Projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="service-card">
+          <article class="service-card reveal-item" style="--reveal-delay: 180ms;">
             <div class="service-icon" aria-hidden="true">
-              <i class="fa-brands fa-docker"></i>
+              <svg class="svg-draw-icon" viewBox="0 0 32 32" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect class="stroke-primary" x="4" y="13" width="24" height="11" rx="3"/>
+                <rect class="stroke-primary" x="8" y="6" width="7" height="7" rx="1.5"/>
+                <rect class="stroke-accent" x="17" y="6" width="7" height="7" rx="1.5"/>
+                <line class="stroke-accent" x1="10" y1="18.5" x2="22" y2="18.5"/>
+              </svg>
             </div>
             <h3>DevOps &amp; CI/CD Automation</h3>
             <p>
@@ -319,9 +333,14 @@
             <a href="#portfolio" class="service-link">View DevOps Projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="service-card">
+          <article class="service-card reveal-item" style="--reveal-delay: 360ms;">
             <div class="service-icon" aria-hidden="true">
-              <i class="fa-brands fa-python"></i>
+              <svg class="svg-draw-icon" viewBox="0 0 32 32" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect class="stroke-primary" x="4" y="5" width="24" height="22" rx="4"/>
+                <polyline class="stroke-primary" points="11,13 8,16.5 11,20"/>
+                <polyline class="stroke-primary" points="21,13 24,16.5 21,20"/>
+                <line class="stroke-accent" x1="17.5" y1="11.5" x2="14.5" y2="21.5"/>
+              </svg>
             </div>
             <h3>Python &amp; Web Applications</h3>
             <p>
@@ -336,9 +355,9 @@
     <!-- ==================== PROJECTS / PORTFOLIO ==================== -->
     <section id="portfolio" class="section section-alt">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-item">
           <span class="section-kicker">04 · Case Studies &amp; Projects</span>
-          <h2 class="section-title">Featured Projects</h2>
+          <h2 class="section-title">Featured <span class="text-reveal text-reveal-delay-1">Projects</span></h2>
           <p class="section-lead">
             Real repositories inspected from <a href="https://github.com/suryatejayadav8" target="_blank" rel="noopener noreferrer">@suryatejayadav8</a>, organized by engineering domain with live GitHub API metadata.
           </p>
@@ -386,17 +405,26 @@
     <!-- ==================== EDUCATION & MILESTONES ==================== -->
     <section id="education" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-item">
           <span class="section-kicker">05 · Education &amp; Milestones</span>
-          <h2 class="section-title">Academic Foundation &amp; Key Builds</h2>
+          <h2 class="section-title"><span class="text-reveal text-reveal-delay-1">Academic Foundation</span> &amp; Key Builds</h2>
           <p class="section-lead">
             Combining Computer Science Engineering coursework with hands-on Java full-stack, Python, and DevOps delivery projects.
           </p>
         </div>
 
         <div class="education-grid">
-          <article class="education-card education-primary">
-            <span class="edu-period">2023 – 2027</span>
+          <article class="education-card education-primary reveal-item" style="--reveal-delay: 0ms;">
+            <div class="edu-card-top">
+              <span class="edu-period">2023 – 2027</span>
+              <span class="edu-icon-badge" aria-hidden="true">
+                <svg class="svg-draw-icon" viewBox="0 0 28 28" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon class="stroke-primary" points="14,5 25,10.5 14,16 3,10.5"/>
+                  <path class="stroke-primary" d="M7,13.5v6c0,2.2 3.1,4 7,4s7-1.8 7-4v-6"/>
+                  <line class="stroke-accent" x1="25" y1="10.5" x2="25" y2="18.5"/>
+                </svg>
+              </span>
+            </div>
             <h3>B.Tech – Computer Science Engineering</h3>
             <p class="edu-institution">Narsimha Reddy Engineering College, Hyderabad</p>
             <p class="edu-status">
@@ -405,21 +433,21 @@
           </article>
 
           <div class="milestone-timeline" aria-label="Verified project milestones">
-            <article class="milestone-item">
+            <article class="milestone-item reveal-item" style="--reveal-delay: 160ms;">
               <span class="milestone-index">01</span>
               <div>
                 <h4>Student Management System – DevOps CI/CD Automation</h4>
                 <p>Spring Boot REST API + MySQL 8.4 + React Vite dashboard automated with an 8-stage Jenkins, SonarQube, Docker, Prometheus &amp; Grafana workflow.</p>
               </div>
             </article>
-            <article class="milestone-item">
+            <article class="milestone-item reveal-item" style="--reveal-delay: 320ms;">
               <span class="milestone-index">02</span>
               <div>
                 <h4>PeopleDesk — Employee Management System</h4>
                 <p>Spring Boot 3.4.5 REST API + MySQL + Fetch API admin dashboard with analytics, CSV import/export, Jenkinsfile, and Dockerfile.</p>
               </div>
             </article>
-            <article class="milestone-item">
+            <article class="milestone-item reveal-item" style="--reveal-delay: 480ms;">
               <span class="milestone-index">03</span>
               <div>
                 <h4>Mental Math Game &amp; Kubernetes CI/CD Microservice</h4>
@@ -434,9 +462,9 @@
     <!-- ==================== CONTACT ==================== -->
     <section id="contact" class="section section-alt">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-item">
           <span class="section-kicker">06 · Get In Touch</span>
-          <h2 class="section-title">Let's <span>Collaborate</span></h2>
+          <h2 class="section-title">Let's <span class="text-reveal text-reveal-delay-1">Collaborate</span></h2>
           <p class="section-lead">
             Open to entry-level Software Developer, Java Full-Stack, and DevOps opportunities or project collaborations.
           </p>
@@ -588,6 +616,6 @@
   </div>
 
   <script src="./js/projects-data.js?v=20261225-1"></script>
-  <script src="./js/app.js?v=20261225-3"></script>
+  <script src="./js/app.js?v=20261225-4"></script>
 </body>
 </html>
