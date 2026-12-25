@@ -14,8 +14,8 @@ window.PORTFOLIO_DATA = {
       category: "DevOps & CI/CD",
       categories: ["DevOps & CI/CD", "Full Stack", "Java", "Database"],
       status: "Complete Project",
-      thumbnail: "assets/thumbs/student-management-devops.svg",
-      thumbnailAlt: "Student Management System DevOps CI/CD dashboard and monitoring preview",
+      thumbnail: "assets/thumbs/student-management-preview.svg",
+      thumbnailAlt: "Student Management System dashboard preview showing student academic records, course enrollment, attendance tracking, and Spring Boot DevOps CI/CD status",
       shortDescription:
         "Developed a Student Management System using Java and Spring Boot and implemented an end-to-end DevOps CI/CD pipeline using Jenkins, Docker, SonarQube, Prometheus, and Grafana.",
       architectureNote:
@@ -52,8 +52,8 @@ window.PORTFOLIO_DATA = {
       category: "Full Stack",
       categories: ["Full Stack", "Java", "DevOps & CI/CD", "Database"],
       status: "Complete Project",
-      thumbnail: "assets/thumbs/peopledesk.svg",
-      thumbnailAlt: "PeopleDesk Employee Management System dashboard and Spring Boot API preview",
+      thumbnail: "assets/thumbs/employee-management-preview.png",
+      thumbnailAlt: "PeopleDesk Employee Management System live admin dashboard showing employee KPIs, hiring chart, and employee records table",
       shortDescription:
         "Full-stack Employee Management System built with a Spring Boot 3.4.5 REST API, MySQL persistence, and a responsive HTML/CSS/JavaScript admin dashboard with CI/CD pipeline support.",
       architectureNote:

@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1024" height="576" fill="none">
+  <defs>
+    <linearGradient id="smsBg" x1="0" y1="0" x2="1440" y2="810" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="smsAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="smsChartFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect width="1440" height="810" fill="url(#smsBg)"/>
+
+  <!-- Left Sidebar -->
+  <rect x="28" y="28" width="268" height="754" rx="18" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+  <rect x="52" y="54" width="42" height="42" rx="11" fill="url(#smsAccent)"/>
+  <text x="73" y="81" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="800" text-anchor="middle">SM</text>
+  <text x="108" y="72" fill="#F8FAFC" font-family="sans-serif" font-size="17" font-weight="700">StudentHub</text>
+  <text x="108" y="92" fill="#94A3B8" font-family="sans-serif" font-size="12">Academic &amp; DevOps Suite</text>
+
+  <!-- Sidebar Nav Items -->
+  <rect x="48" y="128" width="228" height="44" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <circle cx="72" cy="150" r="6" fill="#38BDF8"/>
+  <text x="90" y="155" fill="#F8FAFC" font-family="sans-serif" font-size="14" font-weight="600">Student Overview</text>
+
+  <rect x="48" y="184" width="228" height="40" rx="10" fill="#0F172A"/>
+  <circle cx="72" cy="204" r="5" fill="#64748B"/>
+  <text x="90" y="209" fill="#CBD5E1" font-family="sans-serif" font-size="14">Courses &amp; Credits</text>
+
+  <rect x="48" y="232" width="228" height="40" rx="10" fill="#0F172A"/>
+  <circle cx="72" cy="252" r="5" fill="#64748B"/>
+  <text x="90" y="257" fill="#CBD5E1" font-family="sans-serif" font-size="14">Attendance Tracker</text>
+
+  <rect x="48" y="280" width="228" height="40" rx="10" fill="#0F172A"/>
+  <circle cx="72" cy="300" r="5" fill="#64748B"/>
+  <text x="90" y="305" fill="#CBD5E1" font-family="sans-serif" font-size="14">Grades &amp; CGPA</text>
+
+  <rect x="48" y="328" width="228" height="40" rx="10" fill="#0F172A"/>
+  <circle cx="72" cy="348" r="5" fill="#64748B"/>
+  <text x="90" y="353" fill="#CBD5E1" font-family="sans-serif" font-size="14">CI/CD &amp; Telemetry</text>
+
+  <!-- Sidebar Live Stack Status -->
+  <rect x="48" y="586" width="228" height="172" rx="14" fill="#1E293B" stroke="#334155"/>
+  <text x="68" y="616" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">SYSTEM HEALTH</text>
+  <circle cx="72" cy="648" r="5" fill="#10B981"/>
+  <text x="88" y="653" fill="#E2E8F0" font-family="sans-serif" font-size="13">Spring Boot API</text>
+  <text x="256" y="653" fill="#6EE7B7" font-family="monospace" font-size="12" text-anchor="end">UP</text>
+  <circle cx="72" cy="680" r="5" fill="#10B981"/>
+  <text x="88" y="685" fill="#E2E8F0" font-family="sans-serif" font-size="13">MySQL 8.4 DB</text>
+  <text x="256" y="685" fill="#6EE7B7" font-family="monospace" font-size="12" text-anchor="end">SYNCED</text>
+  <circle cx="72" cy="712" r="5" fill="#38BDF8"/>
+  <text x="88" y="717" fill="#E2E8F0" font-family="sans-serif" font-size="13">Jenkins &amp; Docker</text>
+  <text x="256" y="717" fill="#7DD3FC" font-family="monospace" font-size="12" text-anchor="end">PASS</text>
+  <circle cx="72" cy="742" r="5" fill="#818CF8"/>
+  <text x="88" y="747" fill="#E2E8F0" font-family="sans-serif" font-size="13">SonarQube Gate</text>
+  <text x="256" y="747" fill="#C7D2FE" font-family="monospace" font-size="12" text-anchor="end">A+</text>
+
+  <!-- Main Workspace -->
+  <rect x="316" y="28" width="1096" height="754" rx="18" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Top Header -->
+  <text x="352" y="74" fill="#F8FAFC" font-family="sans-serif" font-size="24" font-weight="800">Academic &amp; Student Management Dashboard</text>
+  <text x="352" y="98" fill="#94A3B8" font-family="sans-serif" font-size="14">Spring Boot 4 REST API · MySQL 8.4 · React + Vite · Jenkins CI/CD</text>
+  <rect x="1116" y="54" width="124" height="36" rx="10" fill="#1E293B" stroke="#334155"/>
+  <text x="1178" y="77" fill="#CBD5E1" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Export CSV</text>
+  <rect x="1252" y="54" width="130" height="36" rx="10" fill="url(#smsAccent)"/>
+  <text x="1317" y="77" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">+ Add Student</text>
+
+  <!-- 4 KPI Cards -->
+  <rect x="352" y="128" width="244" height="114" rx="14" fill="#1E293B" stroke="#334155"/>
+  <text x="374" y="158" fill="#94A3B8" font-family="sans-serif" font-size="13" font-weight="600">Total Enrolled Students</text>
+  <text x="374" y="202" fill="#F8FAFC" font-family="sans-serif" font-size="34" font-weight="800">1,284</text>
+  <rect x="506" y="180" width="70" height="24" rx="12" fill="#10B981" fill-opacity="0.18"/>
+  <text x="541" y="196" fill="#6EE7B7" font-family="monospace" font-size="12" font-weight="700" text-anchor="middle">+12.4%</text>
+
+  <rect x="614" y="128" width="244" height="114" rx="14" fill="#1E293B" stroke="#334155"/>
+  <text x="636" y="158" fill="#94A3B8" font-family="sans-serif" font-size="13" font-weight="600">Active Courses</text>
+  <text x="636" y="202" fill="#38BDF8" font-family="sans-serif" font-size="34" font-weight="800">24</text>
+  <text x="636" y="226" fill="#94A3B8" font-family="sans-serif" font-size="12">CSE · ECE · AI &amp; DS · IT</text>
+
+  <rect x="876" y="128" width="244" height="114" rx="14" fill="#1E293B" stroke="#334155"/>
+  <text x="898" y="158" fill="#94A3B8" font-family="sans-serif" font-size="13" font-weight="600">Average Attendance</text>
+  <text x="898" y="202" fill="#6EE7B7" font-family="sans-serif" font-size="34" font-weight="800">92.8%</text>
+  <text x="898" y="226" fill="#94A3B8" font-family="sans-serif" font-size="12">Semester 2026–27</text>
+
+  <rect x="1138" y="128" width="244" height="114" rx="14" fill="#1E293B" stroke="#334155"/>
+  <text x="1160" y="158" fill="#94A3B8" font-family="sans-serif" font-size="13" font-weight="600">Mean Academic CGPA</text>
+  <text x="1160" y="202" fill="#A5B4FC" font-family="sans-serif" font-size="34" font-weight="800">8.74</text>
+  <text x="1160" y="226" fill="#94A3B8" font-family="sans-serif" font-size="12">98.2% Pass Rate</text>
+
+  <!-- Attendance & Enrollment Chart + Course Breakdown -->
+  <rect x="352" y="262" width="640" height="198" rx="14" fill="#1E293B" stroke="#334155"/>
+  <text x="376" y="294" fill="#F8FAFC" font-family="sans-serif" font-size="16" font-weight="700">Monthly Attendance &amp; Course Engagement</text>
+  <text x="968" y="294" fill="#38BDF8" font-family="monospace" font-size="12" text-anchor="end">AVG 92.8%</text>
+  <line x1="376" y1="330" x2="968" y2="330" stroke="#334155" stroke-dasharray="4 4"/>
+  <line x1="376" y1="372" x2="968" y2="372" stroke="#334155" stroke-dasharray="4 4"/>
+  <line x1="376" y1="414" x2="968" y2="414" stroke="#334155"/>
+  <path d="M388 398 L472 376 L556 382 L640 350 L724 358 L808 332 L892 340 L962 320 L962 414 L388 414 Z" fill="url(#smsChartFill)"/>
+  <path d="M388 398 L472 376 L556 382 L640 350 L724 358 L808 332 L892 340 L962 320" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="808" cy="332" r="5" fill="#38BDF8" stroke="#0F172A" stroke-width="2"/>
+  <circle cx="962" cy="320" r="5" fill="#38BDF8" stroke="#0F172A" stroke-width="2"/>
+  <text x="388" y="438" fill="#94A3B8" font-family="sans-serif" font-size="12">Jul</text>
+  <text x="556" y="438" fill="#94A3B8" font-family="sans-serif" font-size="12">Aug</text>
+  <text x="724" y="438" fill="#94A3B8" font-family="sans-serif" font-size="12">Sep</text>
+  <text x="892" y="438" fill="#94A3B8" font-family="sans-serif" font-size="12">Oct</text>
+  <text x="954" y="438" fill="#94A3B8" font-family="sans-serif" font-size="12">Nov</text>
+
+  <!-- Right Course Distribution Card -->
+  <rect x="1012" y="262" width="370" height="198" rx="14" fill="#1E293B" stroke="#334155"/>
+  <text x="1036" y="294" fill="#F8FAFC" font-family="sans-serif" font-size="16" font-weight="700">Department Enrollment</text>
+  <text x="1036" y="328" fill="#CBD5E1" font-family="sans-serif" font-size="13">Computer Science (CSE)</text>
+  <text x="1358" y="328" fill="#38BDF8" font-family="monospace" font-size="13" text-anchor="end">460</text>
+  <rect x="1036" y="338" width="322" height="10" rx="5" fill="#0F172A"/>
+  <rect x="1036" y="338" width="260" height="10" rx="5" fill="#38BDF8"/>
+
+  <text x="1036" y="372" fill="#CBD5E1" font-family="sans-serif" font-size="13">AI &amp; Data Science</text>
+  <text x="1358" y="372" fill="#A5B4FC" font-family="monospace" font-size="13" text-anchor="end">340</text>
+  <rect x="1036" y="382" width="322" height="10" rx="5" fill="#0F172A"/>
+  <rect x="1036" y="382" width="196" height="10" rx="5" fill="#818CF8"/>
+
+  <text x="1036" y="416" fill="#CBD5E1" font-family="sans-serif" font-size="13">Information Tech (IT)</text>
+  <text x="1358" y="416" fill="#6EE7B7" font-family="monospace" font-size="13" text-anchor="end">284</text>
+  <rect x="1036" y="426" width="322" height="10" rx="5" fill="#0F172A"/>
+  <rect x="1036" y="426" width="164" height="10" rx="5" fill="#10B981"/>
+
+  <!-- Student Records Table -->
+  <rect x="352" y="480" width="1030" height="278" rx="14" fill="#1E293B" stroke="#334155"/>
+  <text x="376" y="514" fill="#F8FAFC" font-family="sans-serif" font-size="16" font-weight="700">Student Academic Records</text>
+  <rect x="1096" y="492" width="262" height="32" rx="8" fill="#0F172A" stroke="#334155"/>
+  <text x="1114" y="513" fill="#64748B" font-family="sans-serif" font-size="13">Search by ID, Name, Course...</text>
+
+  <!-- Table Header -->
+  <rect x="376" y="538" width="982" height="38" rx="8" fill="#0F172A"/>
+  <text x="396" y="562" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">STUDENT ID</text>
+  <text x="530" y="562" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">STUDENT NAME</text>
+  <text x="770" y="562" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">COURSE</text>
+  <text x="980" y="562" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">ATTENDANCE</text>
+  <text x="1130" y="562" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">CGPA</text>
+  <text x="1240" y="562" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">STATUS</text>
+
+  <!-- Row 1 -->
+  <line x1="376" y1="628" x2="1358" y2="628" stroke="#334155"/>
+  <text x="396" y="608" fill="#38BDF8" font-family="monospace" font-size="13" font-weight="700">STU-2026-01</text>
+  <text x="530" y="608" fill="#F8FAFC" font-family="sans-serif" font-size="14" font-weight="600">Bommena Suryateja</text>
+  <rect x="770" y="591" width="144" height="24" rx="6" fill="#38BDF8" fill-opacity="0.16"/>
+  <text x="842" y="607" fill="#7DD3FC" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle">B.Tech CSE</text>
+  <text x="980" y="608" fill="#6EE7B7" font-family="monospace" font-size="13" font-weight="700">95.4%</text>
+  <text x="1130" y="608" fill="#F8FAFC" font-family="monospace" font-size="13" font-weight="700">9.12</text>
+  <rect x="1240" y="591" width="76" height="24" rx="12" fill="#10B981" fill-opacity="0.2"/>
+  <text x="1278" y="607" fill="#6EE7B7" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">Active</text>
+
+  <!-- Row 2 -->
+  <line x1="376" y1="684" x2="1358" y2="684" stroke="#334155"/>
+  <text x="396" y="664" fill="#38BDF8" font-family="monospace" font-size="13" font-weight="700">STU-2026-02</text>
+  <text x="530" y="664" fill="#F8FAFC" font-family="sans-serif" font-size="14" font-weight="600">Ananya Reddy</text>
+  <rect x="770" y="647" width="144" height="24" rx="6" fill="#818CF8" fill-opacity="0.18"/>
+  <text x="842" y="663" fill="#C7D2FE" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle">AI &amp; Data Sci</text>
+  <text x="980" y="664" fill="#6EE7B7" font-family="monospace" font-size="13" font-weight="700">92.0%</text>
+  <text x="1130" y="664" fill="#F8FAFC" font-family="monospace" font-size="13" font-weight="700">8.85</text>
+  <rect x="1240" y="647" width="76" height="24" rx="12" fill="#10B981" fill-opacity="0.2"/>
+  <text x="1278" y="663" fill="#6EE7B7" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">Active</text>
+
+  <!-- Row 3 -->
+  <text x="396" y="720" fill="#38BDF8" font-family="monospace" font-size="13" font-weight="700">STU-2026-03</text>
+  <text x="530" y="720" fill="#F8FAFC" font-family="sans-serif" font-size="14" font-weight="600">Karthik Varma</text>
+  <rect x="770" y="703" width="144" height="24" rx="6" fill="#10B981" fill-opacity="0.16"/>
+  <text x="842" y="719" fill="#6EE7B7" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle">B.Tech IT</text>
+  <text x="980" y="720" fill="#6EE7B7" font-family="monospace" font-size="13" font-weight="700">90.6%</text>
+  <text x="1130" y="720" fill="#F8FAFC" font-family="monospace" font-size="13" font-weight="700">8.54</text>
+  <rect x="1240" y="703" width="76" height="24" rx="12" fill="#10B981" fill-opacity="0.2"/>
+  <text x="1278" y="719" fill="#6EE7B7" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">Active</text>
+</svg>
