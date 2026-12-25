@@ -1934,13 +1934,17 @@ a:focus-visible {
   overflow: hidden;
   border: 1.5px solid var(--forest-30);
   background: var(--cream);
+  display: flex;
+  flex-direction: column;
   flex: 1;
 }
 
 .resume-pdf-frame {
   display: block;
   width: 100%;
-  height: clamp(540px, 72vh, 840px);
+  flex: 1;
+  height: 100%;
+  min-height: clamp(540px, 72vh, 840px);
   border: 0;
   background: var(--cream);
 }
