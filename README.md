@@ -77,7 +77,8 @@ Every technology below is backed directly by source code, build files, and deplo
 
 ## ✨ Portfolio Features
 
-- **ZeBeyond-Inspired Three-Color Platform UI:** Architectural dark Forest Green (`#2D493B`) and Warm Cream (`#F3EADB`) alternating sections with Coral Orange (`#FF7F50`) accents, pill navigation (`Home`, `About`, `Skills`, `Projects`, `Education`, `Contact`), and crisp typography (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`) while preserving original project preview colors.
+- **ZeBeyond-Inspired Three-Color Platform UI:** Architectural dark Forest Green (`#2D493B`) and Warm Cream (`#F3EADB`) alternating sections with Coral Orange (`#FF7F50`) accents, pill navigation (`Home`, `About`, `Skills`, `Projects`, `Education`, `Resume`, `Contact`), and crisp typography (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`) while preserving original project preview colors.
+- **Embedded Resume Viewer & One-Click PDF Download:** Dedicated Resume section (`#resume`) embedding `BOMMENA_SURYATEJA_Resume.pdf`, plus direct download and open-in-new-tab actions.
 - **Interactive Engineering Workflow & Education Timeline:** 5-stage interactive delivery workflow (`API & Data` → `Frontend UI` → `Build & QA` → `CI/CD & Docker` → `Deploy & Monitor`) and a dedicated Education & Milestones section.
 - **Live GitHub REST API Sync:** Fetches live public repository counts, stars, forks, primary languages, and timestamps from `api.github.com/users/suryatejayadav8` with 15-minute `sessionStorage` caching and an expandable repository directory.
 - **Interactive Filtering & Details Modal:** Category filter chips, real-time search across project titles/technologies/features, About section tabs, and an accessible Project Details modal.
@@ -136,6 +137,7 @@ suryateja-portfolio/
 │   ├── app.js                                  # Navigation, tabs, GitHub API sync, filters, modal & form
 │   └── projects-data.js                        # Structured catalog of projects & verified skills
 ├── assets/
+│   ├── BOMMENA_SURYATEJA_Resume.pdf            # Uploaded original resume PDF
 │   └── thumbs/
 │       ├── employee-management-preview.png     # Live PeopleDesk admin dashboard screenshot
 │       ├── student-management-preview.svg      # Student Management academic & DevOps preview
