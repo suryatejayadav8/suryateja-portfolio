@@ -12,7 +12,7 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
-  <link rel="stylesheet" href="./style.css?v=20261225-8">
+  <link rel="stylesheet" href="./style.css?v=20261225-9">
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to main content</a>
@@ -505,123 +505,94 @@
       <div class="container">
         <div class="resume-header-row">
           <div class="section-header reveal-item">
-            <span class="section-kicker">06 · Resume &amp; Credentials</span>
-            <h2 class="section-title">Complete <span class="text-reveal text-reveal-delay-1">Resume</span> &amp; Preview</h2>
+            <span class="section-kicker">06 · Resume</span>
+            <h2 class="section-title">Resume &amp; <span class="text-reveal text-reveal-delay-1">Preview</span></h2>
             <p class="section-lead">
-              View my complete resume directly below or download the original PDF (<code>BOMMENA_SURYATEJA_Resume.pdf</code>).
+              View my complete uploaded resume directly below, zoom or inspect pages, open it in a new tab, or download the original PDF.
             </p>
-          </div>
-
-          <div class="resume-header-actions reveal-item" style="--reveal-delay: 150ms;">
-            <a href="./assets/BOMMENA_SURYATEJA_Resume.pdf" download="BOMMENA_SURYATEJA_Resume.pdf" id="resumeDownloadBtn" class="btn btn-primary">
-              <i class="fa-solid fa-download" aria-hidden="true"></i>
-              <span>Download Resume</span>
-            </a>
-            <a href="./assets/BOMMENA_SURYATEJA_Resume.pdf" target="_blank" rel="noopener noreferrer" id="resumeNewTabBtn" class="btn btn-outline">
-              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-              <span>Open in New Tab</span>
-            </a>
           </div>
         </div>
 
-        <div class="resume-layout">
-          <article class="resume-summary-card reveal-item" style="--reveal-delay: 0ms;">
-            <div class="resume-person-head">
-              <div>
-                <h3>BOMMENA SURYATEJA</h3>
-                <p class="resume-contact-line">
-                  suryatejayadav8888@gmail.com · 7989750214 · Hyderabad · GitHub: suryatejayadav8 · LinkedIn: Surya-teja_yadav
-                </p>
+        <article class="resume-viewer-card resume-viewer-standalone">
+          <div class="resume-viewer-bar">
+            <span class="resume-file-label">
+              <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+              <code>BOMMENA_SURYATEJA_Resume.pdf</code>
+            </span>
+            <div class="resume-viewer-bar-actions">
+              <a href="./assets/BOMMENA_SURYATEJA_Resume.pdf" download="BOMMENA_SURYATEJA_Resume.pdf" id="resumeDownloadBtn" class="btn btn-primary btn-xs">
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                <span>Download</span>
+              </a>
+              <a href="./assets/BOMMENA_SURYATEJA_Resume.pdf" target="_blank" rel="noopener noreferrer" id="resumeNewTabBtn" class="btn btn-outline btn-xs">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                <span>New Tab</span>
+              </a>
+            </div>
+          </div>
+
+          <div id="pdfViewerShell" class="pdf-viewer-shell" data-sidebar="open">
+            <div class="pdf-toolbar" role="toolbar" aria-label="PDF viewer controls">
+              <div class="pdf-toolbar-group">
+                <button type="button" id="pdfSidebarToggle" class="pdf-tool-btn" aria-label="Toggle page thumbnails" aria-pressed="true" title="Toggle page thumbnails">
+                  <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <button type="button" id="pdfPrevPage" class="pdf-tool-btn" aria-label="Previous page" title="Previous page">
+                  <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <span class="pdf-page-readout" aria-live="polite">
+                  <span id="pdfCurrentPage" class="pdf-page-pill">1</span>
+                  <span class="pdf-page-sep">/</span>
+                  <span id="pdfTotalPages">1</span>
+                </span>
+                <button type="button" id="pdfNextPage" class="pdf-tool-btn" aria-label="Next page" title="Next page">
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div class="pdf-toolbar-divider" aria-hidden="true"></div>
+
+              <div class="pdf-toolbar-group">
+                <button type="button" id="pdfZoomOut" class="pdf-tool-btn" aria-label="Zoom out" title="Zoom out">
+                  <i class="fa-solid fa-minus" aria-hidden="true"></i>
+                </button>
+                <span id="pdfZoomLabel" class="pdf-zoom-label">Fit</span>
+                <button type="button" id="pdfZoomIn" class="pdf-tool-btn" aria-label="Zoom in" title="Zoom in">
+                  <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
+                <button type="button" id="pdfFitWidth" class="pdf-tool-btn pdf-tool-btn-wide is-active" aria-label="Fit to width" title="Fit to width">
+                  <i class="fa-solid fa-arrows-left-right-to-line" aria-hidden="true"></i>
+                  <span>Fit</span>
+                </button>
+              </div>
+
+              <div class="pdf-toolbar-group pdf-toolbar-meta">
+                <span id="pdfStatusText" class="pdf-status-text">Loading PDF…</span>
               </div>
             </div>
 
-            <div class="resume-block">
-              <h4>Profile</h4>
-              <p>
-                Enthusiastic Computer Science Engineering undergraduate with a strong interest in DevOps, Cloud Computing, and Automation. Hands-on experience with Jenkins, Docker, Git, GitHub, Maven, SonarQube, AWS, Prometheus, and Grafana through academic projects, seeking an entry-level opportunity as a DevOps Engineer.
-              </p>
-            </div>
-
-            <div class="resume-block">
-              <h4>Education</h4>
-              <p><strong>B-Tech (Computer Science Engineering)</strong> — Narsimha Reddy Engineering College, Hyderabad (2023 – Present) · <strong>CGPA: 7.7/10</strong></p>
-            </div>
-
-            <div class="resume-block">
-              <h4>Technical Skills</h4>
-              <ul class="resume-list">
-                <li><strong>DevOps &amp; CI/CD:</strong> Jenkins, Docker, Maven, GitHub Actions, SonarQube, Pipeline &amp; Build Automation</li>
-                <li><strong>Cloud &amp; Monitoring:</strong> AWS (EC2, IAM, S3, VPC, CloudWatch), Prometheus, Grafana, Railway, Vercel</li>
-                <li><strong>OS, Code &amp; Core Concepts:</strong> Linux (Ubuntu), Windows, Java, JavaScript, Basic Shell Scripting, SDLC, Agile Methodology, DevOps Lifecycle</li>
-              </ul>
-            </div>
-
-            <div class="resume-block">
-              <h4>Projects</h4>
-              <ul class="resume-list">
-                <li><strong>Student Management System with DevOps Automation:</strong> Java, Spring Boot, React.js, Vite, MySQL, REST APIs, Docker, Jenkins, SonarQube, Prometheus, Grafana, Railway, Vercel.</li>
-                <li><strong>Employee Management System – PeopleDesk:</strong> Java, Spring Boot 3.4.5, MySQL, Spring Data JPA, Hibernate, REST APIs, Maven, HTML, CSS, JavaScript.</li>
-              </ul>
-            </div>
-
-            <div class="resume-two-col">
-              <div class="resume-block">
-                <h4>Core Strengths</h4>
-                <ul class="resume-list">
-                  <li>Communication and teamwork</li>
-                  <li>Time management</li>
-                  <li>Positive attitude and willingness to learn</li>
-                  <li>Analytical thinking and attention to detail</li>
-                </ul>
-              </div>
-
-              <div class="resume-block">
-                <h4>Certificates</h4>
-                <ul class="resume-list">
-                  <li>AWS Certification — AWS Cloud Practitioner</li>
-                  <li>Cloud Computing in AWS</li>
-                  <li>EC2 Instance in AWS</li>
-                  <li>DevOps course — Course on DevOps</li>
-                  <li>EduSkills — DevOps &amp; Cloud Automation</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="resume-viewer-card">
-            <div class="resume-viewer-bar">
-              <span class="resume-file-label">
-                <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
-                <code>BOMMENA_SURYATEJA_Resume.pdf</code>
-              </span>
-              <div class="resume-viewer-bar-actions">
-                <a href="./assets/BOMMENA_SURYATEJA_Resume.pdf" download="BOMMENA_SURYATEJA_Resume.pdf" class="btn btn-primary btn-xs">
-                  <i class="fa-solid fa-download" aria-hidden="true"></i>
-                  <span>Download</span>
-                </a>
-                <a href="./assets/BOMMENA_SURYATEJA_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-xs">
-                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                  <span>New Tab</span>
-                </a>
+            <div class="pdf-workspace">
+              <aside id="pdfThumbnailsPane" class="pdf-thumbnails-pane" aria-label="PDF page thumbnails"></aside>
+              <div id="pdfPagesViewport" class="pdf-pages-viewport" tabindex="0" aria-label="Resume PDF document pages">
+                <div id="pdfPagesStack" class="pdf-pages-stack"></div>
               </div>
             </div>
 
-            <div class="resume-viewer-frame-wrap">
-              <iframe
-                id="resumePdfFrame"
-                src="./assets/BOMMENA_SURYATEJA_Resume.pdf#view=FitH"
-                title="Bommena Suryateja Resume PDF Viewer"
-                class="resume-pdf-frame"
-                loading="lazy"
-              ></iframe>
-            </div>
-            <p class="resume-viewer-note">
-              Can't scroll the embedded viewer on your mobile browser?
-              <a href="./assets/BOMMENA_SURYATEJA_Resume.pdf" target="_blank" rel="noopener noreferrer">Open the PDF in a new tab</a> or
-              <a href="./assets/BOMMENA_SURYATEJA_Resume.pdf" download="BOMMENA_SURYATEJA_Resume.pdf">download it directly</a>.
-            </p>
-          </article>
-        </div>
+            <iframe
+              id="resumePdfFallback"
+              src="./assets/BOMMENA_SURYATEJA_Resume.pdf#view=FitH"
+              title="Bommena Suryateja Resume PDF Viewer"
+              class="resume-pdf-frame"
+              hidden
+            ></iframe>
+          </div>
+
+          <p class="resume-viewer-note">
+            Can't scroll the embedded viewer on your mobile browser?
+            <a href="./assets/BOMMENA_SURYATEJA_Resume.pdf" target="_blank" rel="noopener noreferrer">Open the PDF in a new tab</a> or
+            <a href="./assets/BOMMENA_SURYATEJA_Resume.pdf" download="BOMMENA_SURYATEJA_Resume.pdf">download it directly</a>.
+          </p>
+        </article>
       </div>
     </section>
 
@@ -783,6 +754,6 @@
   </div>
 
   <script src="./js/projects-data.js?v=20261225-1"></script>
-  <script src="./js/app.js?v=20261225-7"></script>
+  <script src="./js/app.js?v=20261225-9"></script>
 </body>
 </html>
