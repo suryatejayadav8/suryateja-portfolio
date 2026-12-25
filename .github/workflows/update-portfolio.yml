@@ -1,0 +1,60 @@
+name: Auto Update Portfolio Project Card
+
+on:
+  repository_dispatch:
+    types: [project-deployed]
+  workflow_dispatch:
+    inputs:
+      repoName:
+        description: GitHub repository name
+        required: true
+        default: online-shopping-management-system
+      title:
+        description: Project card title
+        required: true
+        default: Online Shopping Management System | Java Full Stack & DevOps CI/CD
+      liveUrl:
+        description: Verified live deployment URL
+        required: true
+      githubUrl:
+        description: GitHub repository URL
+        required: true
+        default: https://github.com/suryatejayadav8/online-shopping-management-system
+
+permissions:
+  contents: write
+
+jobs:
+  update-portfolio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portfolio repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Update project card idempotently
+        env:
+          PROJECT_REPO_NAME: ${{ github.event.client_payload.repoName || github.event.inputs.repoName }}
+          PROJECT_TITLE: ${{ github.event.client_payload.title || github.event.inputs.title }}
+          PROJECT_LIVE_URL: ${{ github.event.client_payload.liveUrl || github.event.inputs.liveUrl }}
+          PROJECT_GITHUB_URL: ${{ github.event.client_payload.githubUrl || github.event.inputs.githubUrl }}
+          PROJECT_DESCRIPTION: ${{ github.event.client_payload.description || '' }}
+        run: node scripts/update-project-card.mjs
+
+      - name: Commit and push updated project catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/projects-data.js
+          if git diff --cached --quiet; then
+            echo "No portfolio changes detected."
+            exit 0
+          fi
+          git commit -m "chore(portfolio): update ${PROJECT_REPO_NAME:-online-shopping-management-system} deployment card"
+          git push origin main
+        env:
+          PROJECT_REPO_NAME: ${{ github.event.client_payload.repoName || github.event.inputs.repoName }}

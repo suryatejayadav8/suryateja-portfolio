@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1024" height="576" fill="none">
+  <defs>
+    <linearGradient id="osmBg" x1="0" y1="0" x2="1440" y2="810" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="osmAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="810" fill="url(#osmBg)"/>
+  <rect x="32" y="32" width="1376" height="72" rx="16" fill="#1E293B" stroke="#334155"/>
+  <rect x="56" y="48" width="40" height="40" rx="10" fill="url(#osmAccent)"/>
+  <text x="76" y="75" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="800" text-anchor="middle">NM</text>
+  <text x="112" y="74" fill="#F8FAFC" font-family="sans-serif" font-size="20" font-weight="800">NovaMart — Online Shopping Management System</text>
+  <rect x="1130" y="50" width="120" height="36" rx="10" fill="#312E81" stroke="#6366F1"/>
+  <text x="1190" y="73" fill="#E0E7FF" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">Email OTP</text>
+  <rect x="1264" y="50" width="120" height="36" rx="10" fill="#10B981" fill-opacity="0.2" stroke="#10B981"/>
+  <text x="1324" y="73" fill="#6EE7B7" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">Cart (3)</text>
+
+  <!-- Hero Banner -->
+  <rect x="32" y="128" width="900" height="230" rx="20" fill="#1E293B" stroke="#4338CA" stroke-width="1.5"/>
+  <text x="68" y="176" fill="#A5B4FC" font-family="monospace" font-size="13" font-weight="700">SPRING BOOT 3.4 · MYSQL 8.4 · REACT + VITE · JENKINS CI/CD</text>
+  <text x="68" y="222" fill="#FFFFFF" font-family="sans-serif" font-size="32" font-weight="800">Full-Stack E-Commerce Storefront</text>
+  <text x="68" y="256" fill="#CBD5E1" font-family="sans-serif" font-size="16">6-digit Email OTP Auth, ACID Inventory Checkout &amp; Admin Operations</text>
+  <rect x="68" y="286" width="168" height="42" rx="10" fill="#F59E0B"/>
+  <text x="152" y="313" fill="#0F172A" font-family="sans-serif" font-size="14" font-weight="800" text-anchor="middle">Browse Catalog</text>
+  <rect x="252" y="286" width="180" height="42" rx="10" fill="#312E81" stroke="#6366F1"/>
+  <text x="342" y="313" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">Admin Dashboard</text>
+
+  <!-- CI/CD Status Card -->
+  <rect x="956" y="128" width="452" height="230" rx="20" fill="#1E293B" stroke="#334155"/>
+  <text x="986" y="168" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="700">DevOps Pipeline &amp; Stack</text>
+  <circle cx="994" cy="208" r="6" fill="#10B981"/>
+  <text x="1014" y="213" fill="#E2E8F0" font-family="sans-serif" font-size="14">Jenkins: OnlineShopping-CI-CD</text>
+  <circle cx="994" cy="244" r="6" fill="#38BDF8"/>
+  <text x="1014" y="249" fill="#E2E8F0" font-family="sans-serif" font-size="14">SonarQube: online-shopping-management</text>
+  <circle cx="994" cy="280" r="6" fill="#818CF8"/>
+  <text x="1014" y="285" fill="#E2E8F0" font-family="sans-serif" font-size="14">Docker Compose: MySQL 8.4 + API + UI</text>
+  <circle cx="994" cy="316" r="6" fill="#F59E0B"/>
+  <text x="1014" y="321" fill="#E2E8F0" font-family="sans-serif" font-size="14">Vercel + Render + Portfolio Dispatch</text>
+
+  <!-- Product Grid Cards -->
+  <rect x="32" y="384" width="326" height="394" rx="18" fill="#1E293B" stroke="#334155"/>
+  <rect x="52" y="404" width="286" height="170" rx="12" fill="#312E81"/>
+  <text x="195" y="496" fill="#C7D2FE" font-family="sans-serif" font-size="18" font-weight="700" text-anchor="middle">WH-1000XM5 Headphones</text>
+  <text x="52" y="612" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="700">Sony ANC Headphones</text>
+  <text x="52" y="644" fill="#38BDF8" font-family="monospace" font-size="22" font-weight="800">₹25,491</text>
+  <text x="52" y="672" fill="#6EE7B7" font-family="sans-serif" font-size="13">15% OFF · In Stock (28)</text>
+  <rect x="52" y="706" width="286" height="44" rx="10" fill="url(#osmAccent)"/>
+  <text x="195" y="734" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">Add to Cart</text>
+
+  <rect x="382" y="384" width="326" height="394" rx="18" fill="#1E293B" stroke="#334155"/>
+  <rect x="402" y="404" width="286" height="170" rx="12" fill="#1E3A5F"/>
+  <text x="545" y="496" fill="#BAE6FD" font-family="sans-serif" font-size="18" font-weight="700" text-anchor="middle">Keychron K2 Pro</text>
+  <text x="402" y="612" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="700">Mechanical Keyboard</text>
+  <text x="402" y="644" fill="#38BDF8" font-family="monospace" font-size="22" font-weight="800">₹9,679</text>
+  <text x="402" y="672" fill="#6EE7B7" font-family="sans-serif" font-size="13">12% OFF · In Stock (34)</text>
+  <rect x="402" y="706" width="286" height="44" rx="10" fill="url(#osmAccent)"/>
+  <text x="545" y="734" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">Add to Cart</text>
+
+  <rect x="732" y="384" width="326" height="394" rx="18" fill="#1E293B" stroke="#334155"/>
+  <rect x="752" y="404" width="286" height="170" rx="12" fill="#064E3B"/>
+  <text x="895" y="496" fill="#A7F3D0" font-family="sans-serif" font-size="18" font-weight="700" text-anchor="middle">Garmin Venu 3 AMOLED</text>
+  <text x="752" y="612" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="700">Fitness Smartwatch</text>
+  <text x="752" y="644" fill="#38BDF8" font-family="monospace" font-size="22" font-weight="800">₹35,091</text>
+  <text x="752" y="672" fill="#6EE7B7" font-family="sans-serif" font-size="13">10% OFF · In Stock (14)</text>
+  <rect x="752" y="706" width="286" height="44" rx="10" fill="url(#osmAccent)"/>
+  <text x="895" y="734" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">Add to Cart</text>
+
+  <rect x="1082" y="384" width="326" height="394" rx="18" fill="#1E293B" stroke="#334155"/>
+  <rect x="1102" y="404" width="286" height="170" rx="12" fill="#4C1D95"/>
+  <text x="1245" y="496" fill="#DDD6FE" font-family="sans-serif" font-size="18" font-weight="700" text-anchor="middle">Velocity Knit Sneakers</text>
+  <text x="1102" y="612" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="700">Running Footwear</text>
+  <text x="1102" y="644" fill="#38BDF8" font-family="monospace" font-size="22" font-weight="800">₹4,499</text>
+  <text x="1102" y="672" fill="#6EE7B7" font-family="sans-serif" font-size="13">25% OFF · In Stock (22)</text>
+  <rect x="1102" y="706" width="286" height="44" rx="10" fill="url(#osmAccent)"/>
+  <text x="1245" y="734" fill="#FFFFFF" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">Add to Cart</text>
+</svg>
