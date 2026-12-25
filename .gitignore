@@ -10,3 +10,5 @@ OneDrive/
 .aws/
 .ssh/
 
+.vercel
+.env*
