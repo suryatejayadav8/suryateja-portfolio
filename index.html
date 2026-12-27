@@ -12,7 +12,7 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
-  <link rel="stylesheet" href="./style.css?v=20261225-10">
+  <link rel="stylesheet" href="./style.css?v=20261227-3">
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to main content</a>
@@ -148,16 +148,16 @@
           <div class="tab-contents active-tab" data-tab-panel="highlights" role="tabpanel">
             <ul class="info-list">
               <li>
+                <strong>Student Management System – DevOps CI/CD Automation</strong>
+                <span>Java 21 Spring Boot REST API + MySQL 8.4 + React Vite app with Jenkins, SonarQube, Docker, Prometheus &amp; Grafana.</span>
+              </li>
+              <li>
+                <strong>🛒 SuryaMart – Full Stack E-Commerce &amp; DevOps CI/CD</strong>
+                <span>Java, Spring Boot, React.js, TypeScript, Email OTP (Gmail SMTP) &amp; MySQL 8.4 behind Nginx, Docker Compose, Jenkins &amp; SonarQube.</span>
+              </li>
+              <li>
                 <strong>PeopleDesk Employee Management System</strong>
                 <span>Spring Boot 3.4.5 REST API + MySQL + Fetch API dashboard with Jenkins &amp; Dockerfiles.</span>
-              </li>
-              <li>
-                <strong>Mental Math Game (Full-Stack &amp; Desktop)</strong>
-                <span>React 18 + Vite frontend (live on Vercel) backed by Spring Boot API, Java Swing GUI &amp; MySQL.</span>
-              </li>
-              <li>
-                <strong>DevOps CI/CD &amp; Kubernetes Pipeline</strong>
-                <span>Spring Boot microservice automated with Jenkinsfile, Dockerfile, and Kubernetes manifests.</span>
               </li>
             </ul>
           </div>
@@ -426,6 +426,65 @@
 
         <div id="projectsGrid" class="projects-grid"></div>
 
+        <!-- Dedicated SuryaMart DevOps & CI/CD Showcase -->
+        <section id="suryamart-devops" class="devops-flagship-panel reveal-item" aria-labelledby="suryamartDevopsTitle">
+          <div class="devops-flagship-head">
+            <div>
+              <span class="devops-flagship-kicker">DevOps &amp; CI/CD Implementation · SuryaMart</span>
+              <h3 id="suryamartDevopsTitle">End-to-End Containerization, Reverse Proxy &amp; Automated Quality Pipeline</h3>
+              <p>
+                Alongside Student Management System, SuryaMart applies full-stack DevOps automation across frontend, backend, database, testing, static code quality, and Docker container verification.
+              </p>
+            </div>
+            <div class="devops-flagship-actions">
+              <a href="projects/suryamart.html#devops" class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-gears" aria-hidden="true"></i>
+                <span>View Pipeline Breakdown</span>
+              </a>
+              <a
+                href="https://github.com/suryatejayadav8/online-shopping-management-system"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline btn-sm"
+              >
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>SuryaMart GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="devops-pillars-grid">
+            <article class="devops-pillar-card">
+              <strong><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</strong>
+              <span>Containerization of React/Nginx frontend and Spring Boot backend services.</span>
+            </article>
+            <article class="devops-pillar-card">
+              <strong><i class="fa-solid fa-cubes" aria-hidden="true"></i> Docker Compose</strong>
+              <span>Multi-container application management across frontend, backend, and MySQL 8.4.</span>
+            </article>
+            <article class="devops-pillar-card">
+              <strong><i class="fa-brands fa-jenkins" aria-hidden="true"></i> Jenkins</strong>
+              <span>CI/CD pipeline automation running lint, unit tests, integration tests, and container builds.</span>
+            </article>
+            <article class="devops-pillar-card">
+              <strong><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> SonarQube</strong>
+              <span>Code quality analysis with JaCoCo test coverage and automated Quality Gate checks.</span>
+            </article>
+            <article class="devops-pillar-card">
+              <strong><i class="fa-brands fa-git-alt" aria-hidden="true"></i> Git &amp; GitHub</strong>
+              <span>Version control and source code management triggering clean repository checkouts.</span>
+            </article>
+            <article class="devops-pillar-card">
+              <strong><i class="fa-solid fa-server" aria-hidden="true"></i> Nginx</strong>
+              <span>Frontend static SPA hosting and <code>/api</code> reverse proxy routing to Spring Boot.</span>
+            </article>
+            <article class="devops-pillar-card">
+              <strong><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Automated Workflows</strong>
+              <span>Automated build, testing, Docker image validation, and deployment-ready workflows.</span>
+            </article>
+          </div>
+        </section>
+
         <div class="all-repos-toggle-wrap">
           <button type="button" id="allReposToggle" class="btn btn-outline" aria-expanded="false" aria-controls="allReposDrawer">
             <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
@@ -484,15 +543,15 @@
             <article class="milestone-item reveal-item" style="--reveal-delay: 320ms;">
               <span class="milestone-index">02</span>
               <div>
-                <h4>PeopleDesk — Employee Management System</h4>
-                <p>Spring Boot 3.4.5 REST API + MySQL + Fetch API admin dashboard with analytics, CSV import/export, Jenkinsfile, and Dockerfile.</p>
+                <h4>🛒 SuryaMart – Full Stack E-Commerce &amp; DevOps CI/CD Automation</h4>
+                <p>Java 21, Spring Boot, React.js, TypeScript, Email OTP auth (Gmail SMTP), and MySQL 8.4 behind Nginx, Docker Compose, Jenkins, and SonarQube.</p>
               </div>
             </article>
             <article class="milestone-item reveal-item" style="--reveal-delay: 480ms;">
               <span class="milestone-index">03</span>
               <div>
-                <h4>Mental Math Game &amp; Kubernetes CI/CD Microservice</h4>
-                <p>React 18 + Vite web app live on Vercel backed by Spring Boot &amp; Java Swing GUI, alongside containerized Spring Boot Kubernetes deployment manifests.</p>
+                <h4>PeopleDesk EMS &amp; Mental Math Game</h4>
+                <p>Spring Boot 3.4.5 REST API + MySQL HR dashboard alongside React 18 + Vite web app live on Vercel backed by Spring Boot &amp; Java Swing GUI.</p>
               </div>
             </article>
           </div>
@@ -717,7 +776,7 @@
     </div>
   </div>
 
-  <script src="./js/projects-data.js?v=20261225-1"></script>
-  <script src="./js/app.js?v=20261225-10"></script>
+  <script src="./js/projects-data.js?v=20261227-3"></script>
+  <script src="./js/app.js?v=20261227-3"></script>
 </body>
 </html>

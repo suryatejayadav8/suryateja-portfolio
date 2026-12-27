@@ -489,14 +489,24 @@
                       </a>`
                     : ""
                 }
-                <button
-                  type="button"
-                  class="btn btn-ghost btn-sm"
-                  data-project-detail="${escapeHtml(project.repoName)}"
-                >
-                  <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-                  <span>Details</span>
-                </button>
+                ${
+                  project.detailsUrl
+                    ? `<a
+                        href="${escapeHtml(project.detailsUrl)}"
+                        class="btn btn-primary btn-sm"
+                      >
+                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                        <span>View Project Details</span>
+                      </a>`
+                    : `<button
+                        type="button"
+                        class="btn btn-ghost btn-sm"
+                        data-project-detail="${escapeHtml(project.repoName)}"
+                      >
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span>Details</span>
+                      </button>`
+                }
               </div>
             </div>
           </article>
@@ -592,6 +602,14 @@
       </div>
 
       <div class="modal-actions">
+        ${
+          project.detailsUrl
+            ? `<a href="${escapeHtml(project.detailsUrl)}" class="btn btn-primary">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <span>Open Full Case Study</span>
+              </a>`
+            : ""
+        }
         <a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
           <i class="fa-brands fa-github" aria-hidden="true"></i>
           <span>Open GitHub Repository</span>
@@ -936,8 +954,8 @@
     "Student Management",
     "PeopleDesk EMS",
     "Mental Math Game",
-    "DevOps CI/CD",
-    "RoadSense Mobile"
+    "SURYAMART Store",
+    "DevOps CI/CD"
   ];
   const carouselState = {
     activeIndex: 0,
@@ -1080,10 +1098,17 @@
               </div>
 
               <div class="spotlight-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-spotlight-detail="${escapeHtml(project.repoName)}">
-                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                  <span>View Project</span>
-                </button>
+                ${
+                  project.detailsUrl
+                    ? `<a href="${escapeHtml(project.detailsUrl)}" class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                        <span>View Project Details</span>
+                      </a>`
+                    : `<button type="button" class="btn btn-primary btn-sm" data-spotlight-detail="${escapeHtml(project.repoName)}">
+                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                        <span>View Project</span>
+                      </button>`
+                }
                 <a
                   href="${escapeHtml(project.githubUrl)}"
                   target="_blank"

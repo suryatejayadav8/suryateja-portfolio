@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SuryaMart – Full-Stack E-Commerce Project</title>
+  <meta name="description" content="A full-stack electronics e-commerce platform built with React, Spring Boot, and MySQL, with Docker-based deployment and Jenkins CI/CD.">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SuryaMart – Full-Stack E-Commerce Project">
+  <meta property="og:description" content="A full-stack electronics e-commerce platform built with React, Spring Boot, and MySQL, with Docker-based deployment and Jenkins CI/CD.">
+  <meta property="og:image" content="../assets/thumbs/suryamart/homepage_desktop.png">
+  <meta property="og:image:alt" content="SuryaMart Online Shopping Management System storefront preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SuryaMart – Full-Stack E-Commerce Project">
+  <meta name="twitter:description" content="A full-stack electronics e-commerce platform built with React, Spring Boot, and MySQL, with Docker-based deployment and Jenkins CI/CD.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="../style.css?v=20261227-1">
+  <link rel="stylesheet" href="./project-details.css?v=20261227-1">
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to project details</a>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="container nav-inner">
+      <a href="../index.html#header" class="brand" aria-label="Surya Teja Home">
+        <span class="brand-logo-wrap">
+          <img src="../Newportfoilo/logo1.png" alt="SuryaTeja Portfolio logo" class="logo1">
+        </span>
+      </a>
+
+      <ul id="navMenu" class="nav-menu">
+        <li class="nav-mobile-header">
+          <span>Navigation</span>
+          <button type="button" id="navClose" class="icon-btn" aria-label="Close navigation menu">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li><a href="../index.html#header" class="nav-link">Home</a></li>
+        <li><a href="../index.html#about" class="nav-link">About</a></li>
+        <li><a href="../index.html#skills" class="nav-link">Skills</a></li>
+        <li><a href="../index.html#portfolio" class="nav-link active">Projects</a></li>
+        <li><a href="../index.html#education" class="nav-link">Education</a></li>
+        <li><a href="../index.html#resume" class="nav-link">Resume</a></li>
+        <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        <li class="nav-cta-item">
+          <a href="https://github.com/suryatejayadav8/online-shopping-management-system" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            <span>Repository</span>
+          </a>
+        </li>
+      </ul>
+
+      <button type="button" id="navToggle" class="icon-btn nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO HEADER ==================== -->
+  <header class="case-hero">
+    <div class="container">
+      <a href="../index.html#portfolio" class="case-breadcrumb">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>Back to Portfolio Projects</span>
+      </a>
+
+      <div class="case-hero-grid">
+        <div>
+          <div class="case-badge-row">
+            <span class="case-pill case-pill-primary">
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <span>Featured Full-Stack Project</span>
+            </span>
+            <span class="case-pill case-pill-outline">
+              <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+              <span>Electronics E-Commerce</span>
+            </span>
+            <span class="case-pill case-pill-outline">
+              <i class="fa-brands fa-docker" aria-hidden="true"></i>
+              <span>Docker &amp; Jenkins CI/CD</span>
+            </span>
+          </div>
+
+          <h1 class="case-title">
+            🛒 SuryaMart – <span>Full Stack E-Commerce Platform with DevOps &amp; CI/CD Automation</span>
+          </h1>
+
+          <p class="case-lead">
+            SuryaMart is a full-stack electronics e-commerce application developed using Java, Spring Boot, React.js, and MySQL. It provides a user-friendly shopping experience with secure email OTP verification, product browsing, wishlist, cart management, order placement, and an admin dashboard.
+          </p>
+
+          <div class="case-cta-row">
+            <a
+              href="https://github.com/suryatejayadav8/online-shopping-management-system"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <span>View GitHub Repository</span>
+            </a>
+            <a href="#screenshots" class="btn btn-outline">
+              <i class="fa-regular fa-images" aria-hidden="true"></i>
+              <span>Explore Screenshots</span>
+            </a>
+          </div>
+
+          <nav class="case-quick-nav" aria-label="Case study sections">
+            <a href="#overview">Overview</a>
+            <a href="#features">Key Features</a>
+            <a href="#architecture">System Architecture</a>
+            <a href="#database">Database Design</a>
+            <a href="#devops">DevOps &amp; CI/CD</a>
+            <a href="#screenshots">Screenshots</a>
+          </nav>
+        </div>
+
+        <figure class="case-hero-preview">
+          <img
+            src="../assets/thumbs/suryamart/homepage_desktop.png"
+            alt="SuryaMart storefront homepage featuring warm cream and coral-orange electronics e-commerce design"
+            width="1440"
+            height="900"
+          >
+          <figcaption class="case-preview-caption">
+            <span>Verified Local Docker Stack (<code>osm-frontend</code> · <code>osm-backend</code> · <code>osm-mysql</code>)</span>
+            <span>Public Cloud Hosting: Config Ready</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== OVERVIEW & STACK ==================== -->
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 · Overview</span>
+          <h2 class="section-title">Project Purpose &amp; <span class="text-reveal">Engineering Scope</span></h2>
+          <p class="section-lead">
+            Built end-to-end as a production-structured Java Full-Stack &amp; DevOps capstone project—combining passwordless Email OTP authentication, transactional inventory updates in MySQL 8.4, and automated Jenkins/SonarQube quality checks.
+          </p>
+        </div>
+
+        <div class="case-grid-2">
+          <article class="case-card">
+            <div class="case-card-head">
+              <span class="case-card-icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
+              <h3>Core Objectives</h3>
+            </div>
+            <ul class="case-list">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Eliminate static prototypes with a real Spring Boot 3.4.5 REST API persisted in MySQL 8.4 InnoDB via Flyway migrations.</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Enforce server-side price calculation, atomic inventory deduction at checkout, and strict <code>ROLE_ADMIN</code> vs <code>ROLE_CUSTOMER</code> authorization.</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Implement passwordless 6-digit Email OTP login and registration with SHA-256 OTP hashing, cooldown timers, attempt caps, and HttpOnly JWT cookies.</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Deliver a warm, responsive electronics storefront UI inspired by modern commerce layouts and served behind an Nginx reverse proxy.</span></li>
+            </ul>
+          </article>
+
+          <article class="case-card">
+            <div class="case-card-head">
+              <span class="case-card-icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
+              <h3>Verified Technology Stack</h3>
+            </div>
+            <div class="project-tech-list">
+              <span class="tech-tag">Java 21</span>
+              <span class="tech-tag">Spring Boot 3.4.5</span>
+              <span class="tech-tag">Spring Security</span>
+              <span class="tech-tag">Spring Data JPA</span>
+              <span class="tech-tag">Hibernate</span>
+              <span class="tech-tag">Flyway</span>
+              <span class="tech-tag">MySQL 8.4</span>
+              <span class="tech-tag">React.js 18</span>
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">Vite</span>
+              <span class="tech-tag">Tailwind CSS</span>
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+              <span class="tech-tag">Axios</span>
+              <span class="tech-tag">React Router</span>
+              <span class="tech-tag">Nginx</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Docker Compose</span>
+              <span class="tech-tag">Jenkins</span>
+              <span class="tech-tag">SonarQube</span>
+              <span class="tech-tag">Maven</span>
+              <span class="tech-tag">JUnit 5 &amp; Vitest</span>
+              <span class="tech-tag">Git &amp; GitHub</span>
+              <span class="tech-tag">CI/CD</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="case-facts-grid" aria-label="Verified implementation metrics">
+          <article class="case-fact-card">
+            <strong>12 Categories · 17 SKUs</strong>
+            <span>Seeded electronics catalog enforced via Flyway V3 migration</span>
+          </article>
+          <article class="case-fact-card">
+            <strong>10 MySQL Tables</strong>
+            <span>InnoDB schema versioned with Flyway (<code>V1</code>–<code>V3</code>)</span>
+          </article>
+          <article class="case-fact-card">
+            <strong>11-Stage CI/CD</strong>
+            <span>Automated Jenkins pipeline with SonarQube &amp; Docker validation</span>
+          </article>
+          <article class="case-fact-card">
+            <strong>23 Automated Tests</strong>
+            <span>16 Maven unit + 1 Failsafe IT + 6 Vitest UI tests passing</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KEY FEATURES ==================== -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 · Verified Functionality</span>
+          <h2 class="section-title">Key Application <span class="text-reveal">Features</span></h2>
+          <p class="section-lead">
+            Every capability listed below is implemented across the React TypeScript client, Spring Boot REST controllers, and MySQL persistence layer.
+          </p>
+        </div>
+
+        <div class="case-grid-3">
+          <article class="case-card">
+            <div class="case-card-head">
+              <span class="case-card-icon"><i class="fa-solid fa-envelope-circle-check" aria-hidden="true"></i></span>
+              <h3>Auth &amp; Email OTP Security</h3>
+            </div>
+            <ul class="case-list">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>User registration and login:</strong> Seamless onboarding and returning-customer login via <code>/api/auth/send-otp</code> &amp; <code>/verify-otp</code>.</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Email OTP verification using Gmail SMTP:</strong> Cryptographic 6-digit OTPs hashed with 5-minute TTL, cooldown &amp; attempt limits.</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Secure user authentication:</strong> HttpOnly JWT cookies validated by Spring Security filters and strict RBAC guards.</span></li>
+            </ul>
+          </article>
+
+          <article class="case-card">
+            <div class="case-card-head">
+              <span class="case-card-icon"><i class="fa-solid fa-laptop" aria-hidden="true"></i></span>
+              <h3>Shopping, Cart &amp; Orders</h3>
+            </div>
+            <ul class="case-list">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Electronics product browsing and search:</strong> Keyword search plus category, price, brand, rating &amp; sort controls.</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Shopping cart and wishlist:</strong> MySQL-persisted cart items and browser wishlist management.</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Order placement, COD &amp; order management:</strong> Transactional Cash on Delivery (COD) checkout, atomic stock deduction, and tracking.</span></li>
+            </ul>
+          </article>
+
+          <article class="case-card">
+            <div class="case-card-head">
+              <span class="case-card-icon"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></span>
+              <h3>Admin Control Dashboard</h3>
+            </div>
+            <ul class="case-list">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Product category management:</strong> Add, edit, and safely manage electronics categories stored in MySQL.</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Admin dashboard for products, customers, and orders:</strong> Revenue KPIs, low-stock alerts, product CRUD, customer status, and order fulfillment protected by <code>ROLE_ADMIN</code>.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SYSTEM ARCHITECTURE ==================== -->
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 · System Architecture</span>
+          <h2 class="section-title">Containerized 3-Tier <span class="text-reveal">Architecture</span></h2>
+          <p class="section-lead">
+            Docker Compose wires the browser-facing Nginx SPA container, Spring Boot application tier, and MySQL 8.4 database over an isolated bridge network with health-checked startup ordering.
+          </p>
+        </div>
+
+        <div class="arch-diagram" aria-label="System architecture flow">
+          <article class="arch-node">
+            <span class="arch-node-step">TIER 01 · CLIENT</span>
+            <h3>React 18 + TypeScript SPA</h3>
+            <p>Responsive storefront, product filtering, OTP auth flow, cart, checkout, and admin console built with Vite and Tailwind CSS.</p>
+            <code>Axios + React Router v6</code>
+          </article>
+
+          <article class="arch-node">
+            <span class="arch-node-step">TIER 02 · EDGE PROXY</span>
+            <h3>Nginx Reverse Proxy</h3>
+            <p>Serves compiled static bundle with SPA fallback (<code>try_files</code>) and proxies <code>/api/*</code> and Swagger traffic to the Spring Boot upstream.</p>
+            <code>osm-frontend (:80 / :5175)</code>
+          </article>
+
+          <article class="arch-node">
+            <span class="arch-node-step">TIER 03 · API &amp; SECURITY</span>
+            <h3>Spring Boot 3.4.5 (Java 21)</h3>
+            <p>Controller → Service → Repository layers, Spring Security JWT filter, Bean Validation, Gmail SMTP OTP service, and OpenAPI docs.</p>
+            <code>osm-backend (:8080 / :8095)</code>
+          </article>
+
+          <article class="arch-node">
+            <span class="arch-node-step">TIER 04 · DATA STORE</span>
+            <h3>MySQL 8.4 InnoDB</h3>
+            <p>Dedicated <code>shopping_app</code> database user, Flyway schema versioning (<code>V1</code>–<code>V3</code>), persistent Docker volume, and ACID order transactions.</p>
+            <code>osm-mysql (:3306 / :3308)</code>
+          </article>
+        </div>
+
+        <div class="case-grid-2">
+          <article class="case-card">
+            <div class="case-card-head">
+              <span class="case-card-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span>
+              <h3>REST API Surface &amp; Proxy Routing</h3>
+            </div>
+            <ul class="case-list">
+              <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i><span><strong>Auth:</strong> <code>/api/auth/send-otp</code>, <code>/verify-otp</code>, <code>/resend-otp</code>, <code>/logout</code>, <code>/me</code></span></li>
+              <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i><span><strong>Catalog:</strong> <code>/api/products</code>, <code>/api/products/search</code>, <code>/api/categories</code></span></li>
+              <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i><span><strong>Customer Flow:</strong> <code>/api/cart/*</code>, <code>/api/addresses/*</code>, <code>/api/orders/*</code></span></li>
+              <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i><span><strong>Admin Console:</strong> <code>/api/admin/dashboard</code>, <code>/products</code>, <code>/categories</code>, <code>/orders</code>, <code>/customers</code></span></li>
+            </ul>
+          </article>
+
+          <article class="case-card">
+            <div class="case-card-head">
+              <span class="case-card-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+              <h3>Security &amp; Runtime Controls</h3>
+            </div>
+            <ul class="case-list">
+              <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i><span>HttpOnly JWT cookies paired with Spring Security role guards and strict CORS rules.</span></li>
+              <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i><span>Environment-injected secrets (<code>MYSQL_*</code>, <code>JWT_SECRET</code>, <code>SMTP_*</code>) excluded from Git.</span></li>
+              <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i><span>Backend container starts only after <code>osm-mysql</code> passes MySQL health checks.</span></li>
+              <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i><span>Client-side Wishlist persists across sessions via <code>localStorage</code> with fast add-to-cart actions.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DATABASE DESIGN ==================== -->
+    <section id="database" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">04 · Database Design</span>
+          <h2 class="section-title">MySQL 8.4 <span class="text-reveal">InnoDB Schema</span></h2>
+          <p class="section-lead">
+            Schema structure verified directly from Flyway migrations (<code>V1__init_schema.sql</code> through <code>V3__electronics_store_catalog.sql</code>) inside <code>shopping_db</code>.
+          </p>
+        </div>
+
+        <div class="schema-table-wrap">
+          <table class="schema-table">
+            <thead>
+              <tr>
+                <th>Table</th>
+                <th>Primary Purpose</th>
+                <th>Key Columns &amp; Constraints</th>
+                <th>Relationships</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>users</code></td>
+                <td>Customer &amp; Admin identities</td>
+                <td><code>id</code> (PK), <code>email</code> (UQ), <code>full_name</code>, <code>role</code> (CUSTOMER/ADMIN), <code>account_status</code></td>
+                <td>1-to-1 <code>carts</code>, 1-to-many <code>addresses</code> &amp; <code>orders</code></td>
+              </tr>
+              <tr>
+                <td><code>otp_verifications</code></td>
+                <td>Hashed OTP challenge state</td>
+                <td><code>id</code> (PK), <code>email</code>, <code>otp_hash</code>, <code>purpose</code>, <code>expires_at</code>, <code>cooldown_until</code>, <code>attempts</code>, <code>used</code></td>
+                <td>Indexed on <code>(email, created_at)</code> and <code>expires_at</code></td>
+              </tr>
+              <tr>
+                <td><code>categories</code></td>
+                <td>Electronics department taxonomy</td>
+                <td><code>id</code> (PK), <code>name</code> (UQ), <code>description</code>, <code>image_url</code>, <code>active</code> (V3)</td>
+                <td>1-to-many <code>products</code> (<code>ON DELETE RESTRICT</code>)</td>
+              </tr>
+              <tr>
+                <td><code>products</code></td>
+                <td>Electronics SKU catalog</td>
+                <td><code>id</code> (PK), <code>sku</code> (UQ), <code>price</code> &amp; <code>discount_percentage</code> (DECIMAL), <code>stock_quantity &gt;= 0</code>, <code>featured</code>, <code>active</code></td>
+                <td>Belongs to <code>categories</code> via <code>category_id</code></td>
+              </tr>
+              <tr>
+                <td><code>carts</code></td>
+                <td>Per-user active shopping cart</td>
+                <td><code>id</code> (PK), <code>user_id</code> (UQ)</td>
+                <td>References <code>users(id)</code> (<code>ON DELETE CASCADE</code>)</td>
+              </tr>
+              <tr>
+                <td><code>cart_items</code></td>
+                <td>Line items inside a user's cart</td>
+                <td><code>id</code> (PK), <code>cart_id</code>, <code>product_id</code>, <code>quantity &gt; 0</code>, UQ <code>(cart_id, product_id)</code></td>
+                <td>References <code>carts(id)</code> &amp; <code>products(id)</code></td>
+              </tr>
+              <tr>
+                <td><code>addresses</code></td>
+                <td>Saved customer shipping destinations</td>
+                <td><code>id</code> (PK), <code>full_name</code>, <code>phone</code>, <code>address_line</code>, <code>city</code>, <code>state</code>, <code>postal_code</code>, <code>default_address</code></td>
+                <td>Belongs to <code>users(id)</code> (<code>ON DELETE CASCADE</code>)</td>
+              </tr>
+              <tr>
+                <td><code>orders</code></td>
+                <td>Order headers &amp; immutable shipping snapshot</td>
+                <td><code>id</code> (PK), <code>order_number</code> (UQ), <code>subtotal/discount/shipping/total_amount</code>, <code>payment_method</code>, <code>order_status</code></td>
+                <td>References <code>users(id)</code> (RESTRICT) &amp; <code>addresses(id)</code> (SET NULL)</td>
+              </tr>
+              <tr>
+                <td><code>order_items</code></td>
+                <td>Immutable purchased item price snapshots</td>
+                <td><code>id</code> (PK), <code>product_name</code>, <code>product_sku</code>, <code>quantity</code>, <code>unit_price</code>, <code>subtotal</code></td>
+                <td>References <code>orders(id)</code> (CASCADE) &amp; <code>products(id)</code> (RESTRICT)</td>
+              </tr>
+              <tr>
+                <td><code>flyway_schema_history</code></td>
+                <td>Automated schema version audit log</td>
+                <td><code>installed_rank</code> (PK), <code>version</code> (1, 2, 3), <code>script</code>, <code>checksum</code>, <code>success</code></td>
+                <td>Managed by Flyway on backend boot</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="schema-note">
+          <strong>Design Highlight:</strong> Order creation runs inside a Spring <code>@Transactional</code> boundary that reads authoritative prices from <code>products</code>, atomically decrements <code>stock_quantity</code> (preventing overselling/negative inventory), and freezes product name, SKU, and unit price inside <code>order_items</code>. Customer Wishlist items are stored client-side in browser <code>localStorage</code> rather than a MySQL table.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== DEVOPS & CI/CD ==================== -->
+    <section id="devops" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">05 · DevOps &amp; CI/CD</span>
+          <h2 class="section-title">Jenkins Pipeline, SonarQube &amp; <span class="text-reveal">Deployment Status</span></h2>
+          <p class="section-lead">
+            Automated build, unit/integration testing, static quality gates, and Docker image verification implemented in <code>OnlineShopping-CI-CD</code> (isolated from existing portfolio Jenkins jobs).
+          </p>
+        </div>
+
+        <div class="pipeline-stages" aria-label="Jenkins CI/CD pipeline stages">
+          <article class="pipeline-stage">
+            <div class="pipeline-stage-num">STAGE 01–04 · FRONTEND</div>
+            <h4>Checkout, Lint &amp; Vitest Build</h4>
+            <p>Checks out source, installs Node dependencies via <code>npm ci</code>, runs ESLint, executes Vitest (6/6), and builds Vite assets.</p>
+          </article>
+          <article class="pipeline-stage">
+            <div class="pipeline-stage-num">STAGE 05–07 · BACKEND</div>
+            <h4>Maven Build, Unit &amp; Failsafe IT</h4>
+            <p>Validates Maven 3.9.9 compile, runs JUnit 5/Mockito unit tests (16/16), Failsafe integration tests, and JaCoCo XML coverage.</p>
+          </article>
+          <article class="pipeline-stage">
+            <div class="pipeline-stage-num">STAGE 08–09 · QUALITY</div>
+            <h4>SonarQube Quality Gate</h4>
+            <p>Uploads Java/JaCoCo analysis to separate project <code>online-shopping-management-system</code> via scoped Jenkins credentials.</p>
+          </article>
+          <article class="pipeline-stage">
+            <div class="pipeline-stage-num">STAGE 10–11 · CONTAINERS</div>
+            <h4>Docker Build &amp; Validation</h4>
+            <p>Builds <code>osm-backend</code> &amp; <code>osm-frontend</code> images, verifies JAR + <code>index.html</code>, tests Nginx config syntax, and checks Compose config.</p>
+          </article>
+        </div>
+
+        <div class="status-split-box">
+          <article class="case-card">
+            <span class="status-badge-ok">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>Implemented DevOps Stack</span>
+            </span>
+            <h3>DevOps &amp; CI/CD Responsibilities</h3>
+            <ul class="case-list">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Docker:</strong> Containerization of frontend and backend applications with dedicated multi-stage Dockerfiles.</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Docker Compose:</strong> Multi-container application management across <code>osm-frontend</code>, <code>osm-backend</code>, and <code>osm-mysql</code>.</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Jenkins:</strong> CI/CD pipeline automation in <code>OnlineShopping-CI-CD</code>.</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>SonarQube:</strong> Code quality analysis (<code>online-shopping-management-system</code>) with JaCoCo coverage.</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Git &amp; GitHub:</strong> Version control and source code management.</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Nginx:</strong> Frontend hosting and <code>/api</code> reverse proxy to Spring Boot.</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Automation:</strong> Automated build, testing, Docker image validation, and deployment-ready workflows.</span></li>
+            </ul>
+          </article>
+
+          <article class="case-card">
+            <span class="status-badge-planned">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              <span>Prepared / Pending Live Hosting</span>
+            </span>
+            <h3>Planned Public Cloud Deployment</h3>
+            <ul class="case-list">
+              <li><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span><code>frontend/vercel.json</code> &amp; <code>render.yaml</code> blueprints are configured for Vercel (frontend) and Render (backend).</span></li>
+              <li><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>Managed MySQL 8.4 cloud provisioning (e.g., Aiven) and public Render/Vercel rollout are kept separate pending live deployment approval.</span></li>
+              <li><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>No placeholder Live Demo URL is shown until public health checks pass end-to-end.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREENSHOTS GALLERY ==================== -->
+    <section id="screenshots" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">06 · Real Application Captures</span>
+          <h2 class="section-title">SuryaMart <span class="text-reveal">UI Screenshots</span></h2>
+          <p class="section-lead">
+            Genuine screenshots captured directly from the running SuryaMart Docker application across desktop, tablet, and mobile viewports. Click any screenshot to inspect full size.
+          </p>
+        </div>
+
+        <div class="screenshots-grid">
+          <article class="screenshot-card">
+            <button
+              type="button"
+              class="screenshot-btn"
+              data-lightbox-src="../assets/thumbs/suryamart/homepage_desktop.png"
+              data-lightbox-caption="SuryaMart Homepage — Coral-orange top utility bar, search header, hero banner, benefits strip & curated category cards"
+            >
+              <img src="../assets/thumbs/suryamart/homepage_desktop.png" alt="SuryaMart Desktop Homepage" loading="lazy">
+            </button>
+            <div class="screenshot-caption">
+              <h3>Storefront Homepage (Desktop 1440px)</h3>
+              <p>Warm cream and coral-orange electronics storefront featuring hero promotions, shipping benefits strip, and category navigation.</p>
+            </div>
+          </article>
+
+          <article class="screenshot-card">
+            <button
+              type="button"
+              class="screenshot-btn"
+              data-lightbox-src="../assets/thumbs/suryamart/products_catalog.png"
+              data-lightbox-caption="Product Listing Page — Sidebar filters (category, price, brand, rating, stock) and live sorting over MySQL catalog"
+            >
+              <img src="../assets/thumbs/suryamart/products_catalog.png" alt="SuryaMart Electronics Product Listing" loading="lazy">
+            </button>
+            <div class="screenshot-caption">
+              <h3>Product Catalog &amp; Filters</h3>
+              <p>Live backend-driven electronics listing with multi-criteria sidebar filters, discount badges, ratings, and quick Add to Cart actions.</p>
+            </div>
+          </article>
+
+          <article class="screenshot-card">
+            <button
+              type="button"
+              class="screenshot-btn"
+              data-lightbox-src="../assets/thumbs/suryamart/product_details.png"
+              data-lightbox-caption="Product Details Page — Gallery, specifications, stock status, quantity selector, Buy Now, Add to Cart & Wishlist"
+            >
+              <img src="../assets/thumbs/suryamart/product_details.png" alt="SuryaMart Product Details View" loading="lazy">
+            </button>
+            <div class="screenshot-caption">
+              <h3>Product Details &amp; Specifications</h3>
+              <p>Detailed product view presenting SKU pricing, discount percentages, real-time stock checks, quantity stepper, and related electronics.</p>
+            </div>
+          </article>
+
+          <article class="screenshot-card">
+            <button
+              type="button"
+              class="screenshot-btn"
+              data-lightbox-src="../assets/thumbs/suryamart/wishlist_page.png"
+              data-lightbox-caption="Saved Wishlist Page — Manage saved electronics and move items to cart"
+            >
+              <img src="../assets/thumbs/suryamart/wishlist_page.png" alt="SuryaMart Wishlist Page" loading="lazy">
+            </button>
+            <div class="screenshot-caption">
+              <h3>Customer Wishlist</h3>
+              <p>Instant item saving with stock indicators, one-click Add to Cart migration, and removal controls.</p>
+            </div>
+          </article>
+
+          <article class="screenshot-card">
+            <button
+              type="button"
+              class="screenshot-btn"
+              data-lightbox-src="../assets/thumbs/suryamart/login_page.png"
+              data-lightbox-caption="Email OTP Login & Registration — Passwordless 6-digit verification backed by Gmail SMTP & Spring Security"
+            >
+              <img src="../assets/thumbs/suryamart/login_page.png" alt="SuryaMart Email OTP Login Page" loading="lazy">
+            </button>
+            <div class="screenshot-caption">
+              <h3>Email OTP Login &amp; Sign Up</h3>
+              <p>Passwordless authentication flow validating registration details and dispatching secure 6-digit verification codes via Gmail SMTP.</p>
+            </div>
+          </article>
+
+          <article class="screenshot-card">
+            <button
+              type="button"
+              class="screenshot-btn is-portrait"
+              data-lightbox-src="../assets/thumbs/suryamart/homepage_tablet_768.png"
+              data-lightbox-caption="Responsive Tablet Layout (768px) — Adaptive grid, search header & touch-friendly cards"
+            >
+              <img src="../assets/thumbs/suryamart/homepage_tablet_768.png" alt="SuryaMart Tablet 768px Layout" loading="lazy">
+            </button>
+            <div class="screenshot-caption">
+              <h3>Tablet Responsive View (768px)</h3>
+              <p>Clean multi-column adaptation preserving full category visibility and touch targets on medium screens.</p>
+            </div>
+          </article>
+
+          <article class="screenshot-card">
+            <button
+              type="button"
+              class="screenshot-btn is-portrait"
+              data-lightbox-src="../assets/thumbs/suryamart/homepage_mobile_390.png"
+              data-lightbox-caption="Responsive Mobile Layout (390px) — Mobile header, stacked hero & single-column category cards"
+            >
+              <img src="../assets/thumbs/suryamart/homepage_mobile_390.png" alt="SuryaMart Mobile 390px Layout" loading="lazy">
+            </button>
+            <div class="screenshot-caption">
+              <h3>Mobile Responsive View (390px)</h3>
+              <p>Compact mobile navigation, accessible search controls, and zero horizontal overflow across small viewports.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="schema-note">
+          <strong>Capture Scope Note:</strong> Unauthenticated customer views and responsive breakpoints are shown above directly from the live Docker frontend. Authenticated routes (<code>/cart</code>, <code>/checkout</code>, and <code>/admin</code>) are implemented and enforced by Gmail SMTP Email OTP verification on the active server.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Surya Teja Yadav</strong>
+        <span>B.Tech CSE · Java Full-Stack &amp; DevOps Portfolio</span>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="../index.html#header">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#portfolio">Projects</a>
+        <a href="../index.html#education">Education</a>
+        <a href="../index.html#resume">Resume</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> Surya Teja Yadav. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== SCREENSHOT LIGHTBOX ==================== -->
+  <div id="screenshotLightbox" class="modal-backdrop" hidden>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+      <button type="button" id="lightboxClose" class="modal-close" aria-label="Close screenshot preview">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="">
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const navToggle = document.getElementById("navToggle");
+      const navClose = document.getElementById("navClose");
+      const navMenu = document.getElementById("navMenu");
+
+      function setMenuOpen(open) {
+        if (!navMenu || !navToggle) return;
+        navMenu.classList.toggle("is-open", open);
+        navToggle.setAttribute("aria-expanded", String(open));
+      }
+
+      navToggle?.addEventListener("click", () => {
+        setMenuOpen(!navMenu?.classList.contains("is-open"));
+      });
+      navClose?.addEventListener("click", () => setMenuOpen(false));
+      navMenu?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMenuOpen(false));
+      });
+
+      const lightbox = document.getElementById("screenshotLightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+      const lightboxClose = document.getElementById("lightboxClose");
+
+      function closeLightbox() {
+        if (!lightbox || lightbox.hidden) return;
+        lightbox.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const src = btn.getAttribute("data-lightbox-src");
+          const caption = btn.getAttribute("data-lightbox-caption") || "";
+          if (!src || !lightbox || !lightboxImg || !lightboxCaption) return;
+          lightboxImg.src = src;
+          lightboxImg.alt = caption;
+          lightboxCaption.textContent = caption;
+          lightbox.hidden = false;
+          document.body.style.overflow = "hidden";
+          lightboxClose?.focus();
+        });
+      });
+
+      lightboxClose?.addEventListener("click", closeLightbox);
+      lightbox?.addEventListener("click", (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeLightbox();
+          setMenuOpen(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

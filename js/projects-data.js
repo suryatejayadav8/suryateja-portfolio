@@ -123,6 +123,52 @@ window.PORTFOLIO_DATA = {
       }
     },
     {
+      repoName: "online-shopping-management-system",
+      title: "SURYAMART – E-Commerce Application",
+      category: "Full Stack",
+      categories: ["Full Stack", "Java", "Frontend", "Database", "DevOps & CI/CD"],
+      status: "Complete Project",
+      thumbnail: "assets/thumbs/suryamart/products_catalog.png",
+      thumbnailAlt: "SURYAMART electronics e-commerce storefront featuring SURYAMART navigation bar, search bar, shopping cart icon, category filters, and product cards with pricing",
+      detailsUrl: "projects/suryamart.html",
+      shortDescription:
+        "Developed a modern e-commerce application named SURYAMART featuring an intuitive shopping interface, product browsing, product details, and an online shopping experience.",
+      architectureNote:
+        "React 18 + TypeScript + Vite SPA hosted behind Nginx reverse proxy (/api -> backend) to a Spring Boot 3.4.5 REST API (Java 21, Spring Security, Spring Data JPA, Flyway) backed by MySQL 8.4 (shopping_db), containerized with Docker & Docker Compose and automated via Jenkins CI/CD and SonarQube.",
+      technologies: [
+        "Java",
+        "Spring Boot",
+        "Spring Security",
+        "Spring Data JPA",
+        "MySQL 8.4",
+        "React.js",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Nginx",
+        "Docker",
+        "Docker Compose",
+        "Jenkins",
+        "SonarQube",
+        "Maven",
+        "Git",
+        "GitHub"
+      ],
+      features: [
+        "Passwordless Email OTP login/registration via Gmail SMTP, electronics browsing, search & filtering",
+        "Product details, wishlist management, MySQL-persisted cart, Cash on Delivery (COD) checkout & admin dashboard",
+        "Containerized 3-tier Docker Compose stack with Nginx reverse proxy, 11-stage Jenkins CI/CD & SonarQube quality gate"
+      ],
+      githubUrl: "https://github.com/suryatejayadav8/online-shopping-management-system",
+      liveUrl: "",
+      fallbackMeta: {
+        language: "Java",
+        stars: 0,
+        forks: 0,
+        updatedAt: "2026-12-26T19:46:48Z"
+      }
+    },
+    {
       repoName: "devops-cicd-project",
       title: "Spring Boot DevOps CI/CD Pipeline",
       category: "DevOps & CI/CD",
@@ -322,7 +368,8 @@ window.PORTFOLIO_DATA = {
       group: "Programming Languages",
       icon: "fa-solid fa-code",
       items: [
-        { name: "Java 17", iconClass: "devicon-java-plain colored" },
+        { name: "Java 21", iconClass: "devicon-java-plain colored" },
+        { name: "TypeScript", iconClass: "devicon-typescript-plain colored" },
         { name: "Python", iconClass: "devicon-python-plain colored" },
         { name: "JavaScript", iconClass: "devicon-javascript-plain colored" },
         { name: "SQL", iconClass: "fa-solid fa-database" },
@@ -337,6 +384,7 @@ window.PORTFOLIO_DATA = {
         { name: "React 18", iconClass: "devicon-react-original colored" },
         { name: "Vite", iconClass: "devicon-vitejs-plain colored" },
         { name: "React Router", iconClass: "devicon-reactrouter-plain colored" },
+        { name: "Tailwind CSS", iconClass: "devicon-tailwindcss-original colored" },
         { name: "JSP & JSTL", iconClass: "fa-solid fa-file-code" },
         { name: "Java Swing", iconClass: "fa-solid fa-desktop" },
         { name: "Chart.js", iconClass: "fa-solid fa-chart-column" }
@@ -347,6 +395,7 @@ window.PORTFOLIO_DATA = {
       icon: "fa-solid fa-server",
       items: [
         { name: "Spring Boot 3", iconClass: "devicon-spring-original colored" },
+        { name: "Spring Security", iconClass: "fa-solid fa-shield-halved" },
         { name: "Spring MVC 6", iconClass: "devicon-spring-original colored" },
         { name: "Spring Data JPA", iconClass: "fa-solid fa-cubes" },
         { name: "Hibernate & JDBC", iconClass: "devicon-hibernate-plain colored" },
@@ -369,6 +418,7 @@ window.PORTFOLIO_DATA = {
       items: [
         { name: "Jenkins", iconClass: "devicon-jenkins-line colored" },
         { name: "Docker", iconClass: "devicon-docker-plain colored" },
+        { name: "Nginx", iconClass: "devicon-nginx-original colored" },
         { name: "Kubernetes", iconClass: "devicon-kubernetes-plain colored" },
         { name: "Maven", iconClass: "devicon-maven-plain colored" },
         { name: "Git", iconClass: "devicon-git-plain colored" },
@@ -377,6 +427,7 @@ window.PORTFOLIO_DATA = {
         { name: "AWS (EC2, S3, IAM)", iconClass: "devicon-amazonwebservices-plain-wordmark colored" },
         { name: "SonarQube", iconClass: "devicon-sonarqube-original colored" },
         { name: "JUnit 5", iconClass: "devicon-junit-plain colored" },
+        { name: "Vitest", iconClass: "fa-solid fa-vial-circle-check" },
         { name: "OpenCV & Pandas", iconClass: "devicon-opencv-plain colored" },
         { name: "Vercel & Render", iconClass: "devicon-vercel-original" }
       ]

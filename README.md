@@ -48,7 +48,20 @@ Every technology below is backed directly by source code, build files, and deplo
 
 ---
 
-### 2. PeopleDesk — Employee Management System
+### 2. 🛒 SuryaMart – Full Stack E-Commerce Platform with DevOps & CI/CD Automation
+![SuryaMart Homepage Preview](assets/thumbs/suryamart/homepage_desktop.png)
+
+- **Repository:** [`suryatejayadav8/online-shopping-management-system`](https://github.com/suryatejayadav8/online-shopping-management-system)
+- **Details Page:** [`projects/suryamart.html`](projects/suryamart.html)
+- **Overview:** SuryaMart is a full-stack electronics e-commerce application developed using Java, Spring Boot, React.js, and MySQL. It provides a user-friendly shopping experience with secure email OTP verification, product browsing, wishlist, cart management, order placement, and an admin dashboard.
+- **DevOps & Architecture Highlights:**
+  - Containerized with **Docker** and orchestrated via **Docker Compose** (`osm-frontend` Nginx + React/TypeScript SPA, `osm-backend` Spring Boot 3.4.5 Java 21 REST API, and `osm-mysql` MySQL 8.4 InnoDB).
+  - Automated 11-stage **Jenkins** CI/CD pipeline with ESLint, Vitest, Maven JUnit 5/Failsafe tests, JaCoCo coverage, **SonarQube** Quality Gate, and Docker image validation.
+- **Technologies:** `Java`, `Spring Boot`, `React.js`, `TypeScript`, `MySQL 8.4`, `Docker`, `Docker Compose`, `Jenkins`, `SonarQube`, `Nginx`, `Git`, `GitHub`
+
+---
+
+### 3. PeopleDesk — Employee Management System
 ![PeopleDesk Employee Management System Preview](assets/thumbs/employee-management-preview.png)
 
 - **Repository:** [`suryatejayadav8/HCL-Employee-Management-System`](https://github.com/suryatejayadav8/HCL-Employee-Management-System)
