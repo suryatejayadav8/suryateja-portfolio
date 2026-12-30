@@ -629,8 +629,8 @@
 
       const title = curated?.title || formatRepoTitle(repo.name);
       const shortDescription =
+        (curated?.shortDescription && curated.shortDescription.trim()) ||
         (repo.description && repo.description.trim()) ||
-        curated?.shortDescription ||
         `Public GitHub repository automatically synced from @${GITHUB_USER}.`;
 
       const liveUrl = normalizeExternalUrl(repo.homepage) || curated?.liveUrl || "";
@@ -1828,7 +1828,7 @@
     "springboot-devops-cicd-automation": "Student Management",
     "HCL-Employee-Management-System": "PeopleDesk EMS",
     "Mental-Math-Game-": "Mental Math Game",
-    "online-shopping-management-system": "SURYAMART Store",
+    "online-shopping-management-system": "ELECTROHUB",
     "devops-cicd-project": "DevOps CI/CD"
   };
 

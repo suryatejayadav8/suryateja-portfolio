@@ -13,8 +13,8 @@
   <rect width="1440" height="810" fill="url(#osmBg)"/>
   <rect x="32" y="32" width="1376" height="72" rx="16" fill="#1E293B" stroke="#334155"/>
   <rect x="56" y="48" width="40" height="40" rx="10" fill="url(#osmAccent)"/>
-  <text x="76" y="75" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="800" text-anchor="middle">NM</text>
-  <text x="112" y="74" fill="#F8FAFC" font-family="sans-serif" font-size="20" font-weight="800">NovaMart — Online Shopping Management System</text>
+  <text x="76" y="75" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="800" text-anchor="middle">EH</text>
+  <text x="112" y="74" fill="#F8FAFC" font-family="sans-serif" font-size="20" font-weight="800">ELECTROHUB – Full-Stack Electronics E-Commerce Application</text>
   <rect x="1130" y="50" width="120" height="36" rx="10" fill="#312E81" stroke="#6366F1"/>
   <text x="1190" y="73" fill="#E0E7FF" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">Email OTP</text>
   <rect x="1264" y="50" width="120" height="36" rx="10" fill="#10B981" fill-opacity="0.2" stroke="#10B981"/>

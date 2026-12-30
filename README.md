@@ -48,16 +48,21 @@ Every technology below is backed directly by source code, build files, and deplo
 
 ---
 
-### 2. 🛒 SuryaMart – Full Stack E-Commerce Platform with DevOps & CI/CD Automation
-![SuryaMart Homepage Preview](assets/thumbs/suryamart/homepage_desktop.png)
+### 2. ELECTROHUB – Full-Stack Electronics E-Commerce Application
+![ELECTROHUB Homepage Preview](assets/thumbs/electrohub/homepage_desktop.png)
 
 - **Repository:** [`suryatejayadav8/online-shopping-management-system`](https://github.com/suryatejayadav8/online-shopping-management-system)
-- **Details Page:** [`projects/suryamart.html`](projects/suryamart.html)
-- **Overview:** SuryaMart is a full-stack electronics e-commerce application developed using Java, Spring Boot, React.js, and MySQL. It provides a user-friendly shopping experience with secure email OTP verification, product browsing, wishlist, cart management, order placement, and an admin dashboard.
-- **DevOps & Architecture Highlights:**
-  - Containerized with **Docker** and orchestrated via **Docker Compose** (`osm-frontend` Nginx + React/TypeScript SPA, `osm-backend` Spring Boot 3.4.5 Java 21 REST API, and `osm-mysql` MySQL 8.4 InnoDB).
-  - Automated 11-stage **Jenkins** CI/CD pipeline with ESLint, Vitest, Maven JUnit 5/Failsafe tests, JaCoCo coverage, **SonarQube** Quality Gate, and Docker image validation.
-- **Technologies:** `Java`, `Spring Boot`, `React.js`, `TypeScript`, `MySQL 8.4`, `Docker`, `Docker Compose`, `Jenkins`, `SonarQube`, `Nginx`, `Git`, `GitHub`
+- **Details Page:** [`projects/electrohub.html`](projects/electrohub.html)
+- **Technologies:** `Java`, `Spring Boot`, `Spring Security`, `React.js`, `TypeScript`, `MySQL`, `Maven`, `REST APIs`, `Docker`, `Docker Compose`, `Jenkins`, `SonarQube`, `AWS`, `Git`, `GitHub`
+- **Description:**
+  - Developed a full-stack electronics e-commerce application using React.js, Spring Boot, and MySQL.
+  - Implemented secure user authentication, role-based authorization, and OTP-based email verification.
+  - Developed REST APIs for product management, product search, shopping cart, wishlist, checkout, and order processing.
+  - Integrated MySQL using Spring Data JPA and Hibernate.
+  - Used Maven for dependency management, backend builds, and test execution.
+  - Containerized frontend and backend services using Docker and Docker Compose.
+  - Configured Jenkins CI/CD pipelines for automated builds and Docker image validation, with SonarQube for code quality analysis.
+  - Worked with AWS cloud services for application hosting and deployment.
 
 ---
 

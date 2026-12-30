@@ -124,15 +124,15 @@ window.PORTFOLIO_DATA = {
     },
     {
       repoName: "online-shopping-management-system",
-      title: "SURYAMART – E-Commerce Application",
+      title: "ELECTROHUB – Full-Stack Electronics E-Commerce Application",
       category: "Full Stack",
       categories: ["Full Stack", "Java", "Frontend", "Database", "DevOps & CI/CD"],
       status: "Complete Project",
-      thumbnail: "assets/thumbs/suryamart/products_catalog.png",
-      thumbnailAlt: "SURYAMART electronics e-commerce storefront featuring SURYAMART navigation bar, search bar, shopping cart icon, category filters, and product cards with pricing",
-      detailsUrl: "projects/suryamart.html",
+      thumbnail: "assets/thumbs/electrohub/products_catalog.png",
+      thumbnailAlt: "ELECTROHUB electronics e-commerce storefront featuring navigation bar, search bar, shopping cart icon, category filters, and product cards with pricing",
+      detailsUrl: "projects/electrohub.html",
       shortDescription:
-        "Developed a modern e-commerce application named SURYAMART featuring an intuitive shopping interface, product browsing, product details, and an online shopping experience.",
+        "Full-stack electronics e-commerce application built with React.js, TypeScript, Spring Boot, Spring Security, MySQL, and Maven. Includes secure authentication, role-based authorization, email OTP verification, product management, search, shopping cart, wishlist, checkout, and order processing. Uses Docker, Docker Compose, Jenkins, and SonarQube for containerization and CI/CD workflows, with AWS cloud deployment work.",
       architectureNote:
         "React 18 + TypeScript + Vite SPA hosted behind Nginx reverse proxy (/api -> backend) to a Spring Boot 3.4.5 REST API (Java 21, Spring Security, Spring Data JPA, Flyway) backed by MySQL 8.4 (shopping_db), containerized with Docker & Docker Compose and automated via Jenkins CI/CD and SonarQube.",
       technologies: [
@@ -151,6 +151,7 @@ window.PORTFOLIO_DATA = {
         "Jenkins",
         "SonarQube",
         "Maven",
+        "AWS",
         "Git",
         "GitHub"
       ],
