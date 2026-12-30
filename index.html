@@ -12,7 +12,7 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
-  <link rel="stylesheet" href="./style.css?v=20261227-3">
+  <link rel="stylesheet" href="./style.css?v=20261230-1">
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to main content</a>
@@ -371,9 +371,18 @@
         <div id="githubSyncBanner" class="github-sync-banner" data-status="loading" aria-live="polite">
           <div class="sync-left">
             <i class="fa-brands fa-github" aria-hidden="true"></i>
-            <span id="githubSyncText">Syncing live repository metrics from GitHub API…</span>
+            <div class="sync-text-group">
+              <span id="githubSyncText">Syncing live repositories from GitHub…</span>
+              <span id="githubSyncMeta" class="sync-meta">Auto-sync enabled</span>
+            </div>
           </div>
-          <button type="button" id="githubRetryBtn" class="btn btn-outline btn-xs" hidden>Retry Sync</button>
+          <div class="sync-actions">
+            <button type="button" id="githubRefreshBtn" class="btn btn-outline btn-xs">
+              <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+              <span>Refresh</span>
+            </button>
+            <button type="button" id="githubRetryBtn" class="btn btn-outline btn-xs" hidden>Retry Sync</button>
+          </div>
         </div>
 
         <!-- Featured Spotlight Carousel -->
@@ -415,10 +424,22 @@
         <div class="projects-toolbar">
           <div id="categoryFilters" class="category-filters" role="group" aria-label="Filter projects by category"></div>
 
-          <div class="search-wrap">
-            <label for="projectSearch" class="sr-only">Search projects</label>
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input type="search" id="projectSearch" placeholder="Search by project, tech, or feature…" autocomplete="off">
+          <div class="projects-toolbar-controls">
+            <div class="sort-wrap">
+              <label for="projectSort" class="sr-only">Sort projects</label>
+              <select id="projectSort" class="project-sort-select" aria-label="Sort projects">
+                <option value="updated">Sort: Recently Updated</option>
+                <option value="featured">Sort: Featured First</option>
+                <option value="created">Sort: Newest Created</option>
+                <option value="stars">Sort: Most Starred</option>
+              </select>
+            </div>
+
+            <div class="search-wrap">
+              <label for="projectSearch" class="sr-only">Search projects</label>
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input type="search" id="projectSearch" placeholder="Search by project, tech, or feature…" autocomplete="off">
+            </div>
           </div>
         </div>
 
@@ -776,7 +797,7 @@
     </div>
   </div>
 
-  <script src="./js/projects-data.js?v=20261227-3"></script>
-  <script src="./js/app.js?v=20261227-3"></script>
+  <script src="./js/projects-data.js?v=20261230-1"></script>
+  <script src="./js/app.js?v=20261230-1"></script>
 </body>
 </html>
